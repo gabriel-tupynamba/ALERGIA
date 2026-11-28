@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Pra você, Tia — Navegação Mobile Nativa 100svh + Swipe Horizontal (7 Cenas)
+   Pra você, Tia — Palco Fixo Único (#stage) + Master Timeline GSAP
+   (Sem pin fixo de seções · ignoreMobileResize · Swipe 05 nativo)
    ========================================================================== */
 
 (() => {
@@ -8,12 +9,10 @@
 
   const progressFill = document.getElementById("player-progress-fill");
   const counterEl = document.getElementById("scene-counter");
-  const bgBlur = document.getElementById("bg-blur");
-  const bgSunset = document.getElementById("bg-sunset-wash");
-  const goldenParticles = document.getElementById("golden-particles");
+  const sceneUIs = Array.from(document.querySelectorAll(".scene-ui"));
 
   // =========================================================================
-  // 1. CONTROLES INTERATIVOS INSTANTÂNEOS (FUNCIONAM COM OU SEM GSAP)
+  // 1. CONTROLES INTERATIVOS INDEPENDENTES (FUNCIONAM COM OU SEM GSAP)
   // =========================================================================
 
   // --- Cena 02: Alternador O Tipo de Pelo ---
@@ -45,7 +44,7 @@
         {
           opacity: 1,
           y: 0,
-          duration: 0.26,
+          duration: 0.24,
           ease: "power2.out",
           overwrite: "auto",
           onStart: () => {
@@ -62,7 +61,7 @@
   if (s2TagPitbull) s2TagPitbull.addEventListener("click", () => selectCoat("pitbull"));
   if (s2TagPoodle) s2TagPoodle.addEventListener("click", () => selectCoat("poodle"));
 
-  // --- Cena 03: 3 Hotspots + Clicáveis Imediatos ---
+  // --- Cena 03: 3 Hotspots + Clicáveis ---
   const topicTexts = {
     saliva:
       "<strong>Saliva e pele:</strong> a alergia quase nunca é ao pelo em si — é à saliva e à pele do cão. Pitbull também tem tendência a dermatite leve ou fungos comuns de pele (como <em>Malassezia</em>), que soltam muito mais partículas.",
@@ -86,7 +85,7 @@
         {
           opacity: 1,
           y: 0,
-          duration: 0.26,
+          duration: 0.24,
           ease: "power2.out",
           overwrite: "auto",
           onStart: () => {
@@ -101,7 +100,7 @@
 
   hotspots.forEach((btn) => btn.addEventListener("click", () => selectTopic(btn.dataset.topic)));
 
-  // --- Cena 05: Carrossel Horizontal Nativo (Swipe + Bolinhas + Setas) ---
+  // --- Cena 05: Carrossel Horizontal Híbrido (Swipe Nativo + Bolinhas + Setas) ---
   const scroller = document.getElementById("s5-scroller");
   const testCards = Array.from(document.querySelectorAll("#s5-scroller .test-card"));
   const s5Dots = Array.from(document.querySelectorAll("#s5-dots .s5-dot"));
@@ -193,19 +192,19 @@
       gsap.fromTo(
         showPanel,
         { opacity: 0, y: 8 },
-        { opacity: 1, y: 0, duration: 0.26, ease: "power2.out", overwrite: "auto" }
+        { opacity: 1, y: 0, duration: 0.24, ease: "power2.out", overwrite: "auto" }
       );
     }
   };
 
   sumTabs.forEach((tab) => tab.addEventListener("click", () => selectSummaryTab(tab.dataset.tab)));
 
-  // --- Botão Voltar ao começo ↑ ---
+  // --- Botão Voltar ao começo ↑ (rebobina o filme suavemente até scrollY: 0) ---
   const backToTopBtn = document.getElementById("back-to-top");
   if (backToTopBtn) {
     backToTopBtn.addEventListener("click", () => {
-      if (hasGSAP && !prefersReducedMotion) {
-        gsap.to(window, { scrollTo: 0, duration: 0.9, ease: "power2.inOut" });
+      if (hasGSAP && !prefersReducedMotion && typeof ScrollToPlugin !== "undefined") {
+        gsap.to(window, { scrollTo: 0, duration: 1.0, ease: "power2.inOut" });
       } else {
         window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
       }
@@ -213,231 +212,240 @@
   }
 
   // =========================================================================
-  // 2. CLIMA DE FUNDO + CONTADOR + ANIMAÇÕES LEVES POR SEÇÃO (SEM pin: true)
+  // 2. MASTER TIMELINE ÚNICA EM #stage (DIRIGIDA POR #scroll-track)
   // =========================================================================
-  const sceneMoods = {
-    "01": { blur: 0, sunset: 0, particles: 0 },
-    "02": { blur: 0, sunset: 0, particles: 0 },
-    "03": { blur: 0.18, sunset: 0, particles: 0.85 },
-    "04": { blur: 0.1, sunset: 0.55, particles: 0 },
-    "05": { blur: 0.52, sunset: 0, particles: 0 },
-    "06": { blur: 0.45, sunset: 0, particles: 0 },
-    "07": { blur: 0, sunset: 0, particles: 0 }
-  };
-
-  let activeScene = "01";
-  const applySceneMood = (sceneNum) => {
-    if (!sceneMoods[sceneNum]) return;
-    if (sceneNum !== activeScene) {
-      activeScene = sceneNum;
-      if (counterEl) counterEl.textContent = `${sceneNum} / 07`;
-    }
-    const m = sceneMoods[sceneNum];
-    if (hasGSAP && !prefersReducedMotion) {
-      if (bgBlur) gsap.to(bgBlur, { opacity: m.blur, duration: 0.55, ease: "power2.out", overwrite: "auto" });
-      if (bgSunset) gsap.to(bgSunset, { opacity: m.sunset, duration: 0.55, ease: "power2.out", overwrite: "auto" });
-      if (goldenParticles) {
-        gsap.to(goldenParticles, { opacity: m.particles, duration: 0.55, ease: "power2.out", overwrite: "auto" });
-      }
-    } else {
-      if (bgBlur) bgBlur.style.opacity = String(m.blur);
-      if (bgSunset) bgSunset.style.opacity = String(m.sunset);
-      if (goldenParticles) goldenParticles.style.opacity = String(m.particles);
-    }
-  };
-
-  const sections = Array.from(document.querySelectorAll(".scene"));
-
-  if (!hasGSAP || prefersReducedMotion) {
-    // Fallback leve via IntersectionObserver caso GSAP falhe ou movimento reduzido ativo
-    if ("IntersectionObserver" in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) applySceneMood(entry.target.dataset.scene);
-          });
-        },
-        { threshold: 0.52 }
-      );
-      sections.forEach((sec) => obs.observe(sec));
-    }
-    return;
-  }
+  if (!hasGSAP || prefersReducedMotion) return;
 
   gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
   ScrollTrigger.config({ ignoreMobileResize: true });
 
-  // Barra finíssima de progresso no topo (sem scrub em seções)
-  ScrollTrigger.create({
-    trigger: "#story-flow",
-    start: "top top",
-    end: "bottom bottom",
-    onUpdate: (self) => {
-      if (progressFill) progressFill.style.transform = `scaleX(${self.progress.toFixed(4)})`;
-    }
-  });
-
-  // Troca automática do indicador 01 / 07..07 / 07 + clima do cenário fixo
-  sections.forEach((sec) => {
-    const num = sec.dataset.scene;
-    ScrollTrigger.create({
-      trigger: sec,
-      start: "top 52%",
-      end: "bottom 48%",
-      onEnter: () => applySceneMood(num),
-      onEnterBack: () => applySceneMood(num)
-    });
-  });
-
-  // Prepara curva SVG da Cena 04 antes de entrar em foco
   const memoryPath = document.getElementById("memory-path");
   const memoryGlow = document.getElementById("memory-path-glow");
   let pathLength = 380;
   if (memoryPath && typeof memoryPath.getTotalLength === "function") {
     pathLength = memoryPath.getTotalLength();
-    gsap.set([memoryPath, memoryGlow], {
-      strokeDasharray: pathLength,
-      strokeDashoffset: pathLength
-    });
   }
+
+  let currentScene = "01";
+  const resolveSceneFromTime = (t) => {
+    if (t < 3.4) return "01";
+    if (t < 10.2) return "02";
+    if (t < 17.4) return "03";
+    if (t < 24.8) return "04";
+    if (t < 32.0) return "05";
+    if (t < 38.6) return "06";
+    return "07";
+  };
+
+  const applyInteractiveScene = (sceneNum) => {
+    if (sceneNum === currentScene) return;
+    currentScene = sceneNum;
+    if (counterEl) counterEl.textContent = `${sceneNum} / 07`;
+    sceneUIs.forEach((el) => {
+      el.classList.toggle("is-interactive", el.dataset.scene === sceneNum);
+    });
+  };
 
   const mm = gsap.matchMedia();
 
-  // =========================================================================
-  // MOBILE (<= 900px): ZERO pin: true, ENTRADAS RÁPIDAS FLUIDAS, ZERO PULINHO
-  // =========================================================================
-  mm.add("(prefers-reduced-motion: no-preference) and (max-width: 900px)", () => {
-    // Cena 01: entrada sutil imediata ao abrir
-    gsap.from("#title-01", { y: 18, opacity: 0, duration: 0.75, ease: "power2.out" });
-    gsap.from("#dog-s1", { y: 16, scale: 0.98, opacity: 0.6, duration: 0.85, ease: "power2.out" });
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    // Estados iniciais determinísticos (CSS não aplica transform em alvos GSAP)
+    gsap.set("#bg-sharp", { opacity: 1, scale: 1 });
+    gsap.set("#bg-blur", { opacity: 0 });
+    gsap.set("#bg-sunset-wash", { opacity: 0 });
+    gsap.set("#golden-particles", { opacity: 0 });
 
-    // Cena 02: Pitbull e Poodle entram juntos (~0.7s)
-    const tl02 = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#scene-02",
-        start: "top 75%",
-        toggleActions: "play none none reverse"
-      }
+    gsap.set("#title-01", { autoAlpha: 1, y: 0, yPercent: 0, scale: 1 });
+    gsap.set(["#title-02", "#title-03", "#title-04", "#title-05", "#title-06", "#title-07"], {
+      autoAlpha: 0,
+      y: -20,
+      yPercent: 0,
+      scale: 1
     });
-    tl02
-      .from("#title-02", { y: 18, opacity: 0, duration: 0.55, ease: "power2.out" })
-      .from("#dog-s2-pitbull", { x: -24, opacity: 0, duration: 0.65, ease: "power2.out" }, "<0.05")
-      .from("#dog-s2-poodle", { x: 24, opacity: 0, duration: 0.65, ease: "power2.out" }, "<")
-      .from("#s2-divider", { scaleY: 0, opacity: 0, duration: 0.5, ease: "power2.out" }, "<0.1")
-      .from(["#s2-tag-pitbull", "#s2-tag-poodle"], { opacity: 0, y: 8, stagger: 0.08, duration: 0.45 }, "<0.18");
 
-    // Cena 03: close-up + 3 hotspots ativos de imediato
-    const tl03 = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#scene-03",
-        start: "top 75%",
-        toggleActions: "play none none reverse"
-      }
-    });
-    tl03
-      .from("#title-03", { y: 18, opacity: 0, duration: 0.55, ease: "power2.out" })
-      .from("#dog-s3", { scale: 0.96, opacity: 0, duration: 0.65, ease: "power2.out" }, "<0.05")
-      .from("#ui-s3 .hotspot", { scale: 0.9, opacity: 0, stagger: 0.09, duration: 0.45, ease: "power2.out" }, "<0.15");
+    gsap.set("#dog-s1", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1 });
+    gsap.set("#s2-split", { autoAlpha: 0 });
+    gsap.set("#dog-s2-pitbull", { xPercent: -33, yPercent: 9, scale: 1.04 });
+    gsap.set("#dog-s2-poodle", { xPercent: 32, yPercent: 9, scale: 1.04 });
+    gsap.set("#s2-divider", { xPercent: -50, scaleY: 0, autoAlpha: 0 });
+    gsap.set("#dog-s3", { autoAlpha: 0, xPercent: 0, yPercent: 5, scale: 0.94 });
+    gsap.set("#dog-s4", { autoAlpha: 0, xPercent: 8, yPercent: 0, scale: 0.97 });
 
-    // Cena 04: curva dourada se desenha sozinha (~1.2s) já com texto e selo legíveis
-    const tl04 = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#scene-04",
-        start: "top 72%",
-        toggleActions: "play none none reverse"
-      }
+    gsap.set("#fg-left", { autoAlpha: 0.48, xPercent: 0, yPercent: 0, scale: 1 });
+    gsap.set("#fg-right", { autoAlpha: 0.48, xPercent: 0, yPercent: 0, scale: 1 });
+
+    gsap.set("#ui-s1", { autoAlpha: 1, y: 0 });
+    gsap.set("#s1-cue", { autoAlpha: 1, y: 0 });
+    gsap.set(["#ui-s2", "#ui-s3", "#ui-s4", "#ui-s5", "#ui-s6", "#ui-s7"], {
+      autoAlpha: 0,
+      y: 16
     });
-    tl04
-      .from("#title-04", { y: 16, opacity: 0, duration: 0.5, ease: "power2.out" })
-      .from("#dog-s4", { x: 18, opacity: 0, duration: 0.6, ease: "power2.out" }, "<0.05");
+
     if (memoryPath && memoryGlow) {
-      tl04.to([memoryPath, memoryGlow], { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" }, "<0.12");
+      gsap.set([memoryPath, memoryGlow], {
+        strokeDasharray: pathLength,
+        strokeDashoffset: pathLength
+      });
     }
-    tl04.from(["#node-c1", "#lbl-c1", "#node-c2", "#lbl-c2", "#node-c3", "#lbl-c3"], {
-      scale: 0.85,
-      opacity: 0,
-      stagger: 0.14,
-      duration: 0.4,
-      ease: "power2.out"
-    }, "<0.18");
-
-    // Cena 05: entrada limpa do cabeçalho + carrossel nativo
-    gsap.from(["#title-05", ".s5-rule-wrap", "#s5-scroller"], {
-      y: 16,
-      opacity: 0,
-      stagger: 0.08,
-      duration: 0.55,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: "#scene-05",
-        start: "top 75%",
-        toggleActions: "play none none reverse"
-      }
+    gsap.set(["#node-c1", "#lbl-c1", "#node-c2", "#lbl-c2", "#node-c3", "#lbl-c3"], {
+      autoAlpha: 0,
+      scale: 0.85
     });
 
-    // Cena 06: entrada do Resumo Final
-    gsap.from(["#title-06", "#summary-tabs", "#s6-summary-card"], {
-      y: 16,
-      opacity: 0,
-      stagger: 0.08,
-      duration: 0.55,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: "#scene-06",
-        start: "top 75%",
-        toggleActions: "play none none reverse"
-      }
-    });
+    let masterTl = null;
+    const syncTimelineState = () => {
+      if (!masterTl) return;
+      applyInteractiveScene(resolveSceneFromTime(masterTl.time()));
+    };
 
-    // Cena 07: retorno da Pitbull sorrindo + pílulas + recado
-    gsap.from(["#title-07", "#dog-s7", ".s7-pills-wrap", ".glass-card--s7", "#back-to-top"], {
-      y: 16,
-      opacity: 0,
-      stagger: 0.08,
-      duration: 0.55,
-      ease: "power2.out",
+    masterTl = gsap.timeline({
+      defaults: { ease: "power1.inOut" },
+      onUpdate: syncTimelineState,
       scrollTrigger: {
-        trigger: "#scene-07",
-        start: "top 75%",
-        toggleActions: "play none none reverse"
-      }
-    });
-  });
-
-  // =========================================================================
-  // DESKTOP (>= 901px): MESMO FLUXO LIMPO + PARALLAX SUTIL GPU EM Y
-  // =========================================================================
-  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 901px)", () => {
-    sections.forEach((sec) => {
-      const title = sec.querySelector(".hero-display");
-      if (title) {
-        gsap.fromTo(
-          title,
-          { y: -18 },
-          {
-            y: 20,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sec,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.5
-            }
+        trigger: "#scroll-track",
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.35,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          if (progressFill) {
+            progressFill.style.transform = `scaleX(${self.progress.toFixed(4)})`;
           }
-        );
+        }
       }
     });
 
-    const tl04d = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#scene-04",
-        start: "top 72%",
-        toggleActions: "play none none reverse"
-      }
-    });
+    // =======================================================================
+    // TIMELINE ÚNICA (0 -> 42 unidades sobre #scroll-track)
+    // Apenas .to() encadeados: avançar e voltar rebobina exatamente igual
+    // =======================================================================
+
+    // --- CENA 01 DWELL (0.0 -> 1.4) ---
+    masterTl
+      .addLabel("scene-01", 0)
+      .to("#bg-sharp", { scale: 1.02, duration: 1.4 }, 0)
+      .to("#dog-s1", { scale: 1.02, duration: 1.4 }, 0)
+      .to("#fg-left", { xPercent: -6, duration: 1.4 }, 0)
+      .to("#fg-right", { xPercent: 6, duration: 1.4 }, 0)
+
+      // --- TRANSIÇÃO 01 -> 02 (1.4 -> 5.6) ---
+      .to("#s1-cue", { autoAlpha: 0, y: 10, duration: 1.0 }, 1.4)
+      .to("#ui-s1", { y: 22, autoAlpha: 0, duration: 1.4 }, 1.5)
+      .to("#fg-left", { xPercent: -68, yPercent: 8, autoAlpha: 0, duration: 2.6 }, 1.4)
+      .to("#fg-right", { xPercent: 68, yPercent: 8, autoAlpha: 0, duration: 2.6 }, 1.4)
+      .to("#title-01", { yPercent: 28, scale: 0.94, autoAlpha: 0, duration: 2.4 }, 1.6)
+      .to("#dog-s1", { xPercent: -14, scale: 1.06, autoAlpha: 0, duration: 2.5 }, 1.8)
+
+      .to("#title-02", { y: 0, autoAlpha: 1, duration: 2.6 }, 2.4)
+      .to("#s2-split", { autoAlpha: 1, duration: 1.2 }, 2.6)
+      .to("#dog-s2-pitbull", { xPercent: -23, yPercent: 9, scale: 1.04, duration: 2.7 }, 2.6)
+      .to("#dog-s2-poodle", { xPercent: 22, yPercent: 9, scale: 1.04, duration: 2.7 }, 2.6)
+      .to("#s2-divider", { scaleY: 1, autoAlpha: 1, duration: 1.8 }, 3.6)
+      .to("#ui-s2", { y: 0, autoAlpha: 1, duration: 1.8 }, 3.8)
+
+      // --- CENA 02 PLATEAU (5.6 -> 8.2) ---
+      .addLabel("scene-02", 6.8)
+      .to("#bg-sharp", { scale: 1.04, duration: 2.6 }, 5.6)
+
+      // --- TRANSIÇÃO 02 -> 03 (8.2 -> 12.2) ---
+      .to("#ui-s2", { y: 20, autoAlpha: 0, duration: 1.6 }, 8.2)
+      .to("#s2-divider", { scaleY: 0, autoAlpha: 0, duration: 1.6 }, 8.2)
+      .to("#title-02", { y: -22, autoAlpha: 0, duration: 2.0 }, 8.2)
+      .to("#dog-s2-poodle", { xPercent: 40, duration: 2.2 }, 8.4)
+      .to("#dog-s2-pitbull", { xPercent: -8, scale: 1.1, duration: 2.2 }, 8.4)
+      .to("#s2-split", { autoAlpha: 0, duration: 1.4 }, 9.2)
+
+      .to("#bg-blur", { opacity: 0.22, duration: 2.6 }, 9.0)
+      .to("#golden-particles", { opacity: 0.88, duration: 2.6 }, 9.0)
+
+      .to("#title-03", { y: 0, autoAlpha: 1, duration: 2.4 }, 9.4)
+      .to("#dog-s3", { yPercent: 0, scale: 1, autoAlpha: 1, duration: 2.5 }, 9.4)
+      .to("#ui-s3", { y: 0, autoAlpha: 1, duration: 1.8 }, 10.4)
+
+      // --- CENA 03 PLATEAU (12.2 -> 15.2) ---
+      .addLabel("scene-03", 13.6)
+      .to("#dog-s3", { scale: 1.03, duration: 3.0 }, 12.2)
+
+      // --- TRANSIÇÃO 03 -> 04 (15.2 -> 20.4) ---
+      .to("#ui-s3", { y: 20, autoAlpha: 0, duration: 1.6 }, 15.2)
+      .to("#title-03", { y: -20, autoAlpha: 0, duration: 1.8 }, 15.2)
+      .to("#dog-s3", { xPercent: -10, scale: 1.05, autoAlpha: 0, duration: 2.2 }, 15.4)
+
+      .to("#bg-blur", { opacity: 0.12, duration: 2.6 }, 16.0)
+      .to("#bg-sunset-wash", { opacity: 0.60, duration: 2.8 }, 16.0)
+      .to("#golden-particles", { opacity: 0.18, duration: 2.6 }, 16.0)
+
+      .to("#title-04", { y: 0, autoAlpha: 1, duration: 2.4 }, 16.4)
+      .to("#dog-s4", { xPercent: 0, scale: 1, autoAlpha: 1, duration: 2.4 }, 16.4)
+      .to("#ui-s4", { y: 0, autoAlpha: 1, duration: 1.8 }, 16.8);
+
     if (memoryPath && memoryGlow) {
-      tl04d.to([memoryPath, memoryGlow], { strokeDashoffset: 0, duration: 1.2, ease: "power2.out" });
+      masterTl.to(
+        [memoryPath, memoryGlow],
+        { strokeDashoffset: 0, duration: 3.6, ease: "none" },
+        16.8
+      );
     }
+
+    masterTl
+      .to(["#node-c1", "#lbl-c1"], { autoAlpha: 1, scale: 1, duration: 0.7 }, 17.4)
+      .to(["#node-c2", "#lbl-c2"], { autoAlpha: 1, scale: 1, duration: 0.7 }, 18.5)
+      .to(["#node-c3", "#lbl-c3"], { autoAlpha: 1, scale: 1, duration: 0.8 }, 19.6)
+
+      // --- CENA 04 PLATEAU (20.4 -> 22.8) ---
+      .addLabel("scene-04", 21.6)
+      .to("#bg-sunset-wash", { opacity: 0.64, duration: 2.4 }, 20.4)
+
+      // --- TRANSIÇÃO 04 -> 05 (22.8 -> 26.8) ---
+      .to("#ui-s4", { y: 20, autoAlpha: 0, duration: 1.8 }, 22.8)
+      .to("#title-04", { y: -18, autoAlpha: 0, duration: 1.8 }, 22.8)
+      .to("#dog-s4", { scale: 1.05, autoAlpha: 0, duration: 2.0 }, 22.8)
+
+      .to("#bg-sunset-wash", { opacity: 0.12, duration: 2.4 }, 23.2)
+      .to("#bg-blur", { opacity: 0.56, duration: 2.4 }, 23.2)
+      .to("#golden-particles", { opacity: 0, duration: 2.0 }, 23.2)
+
+      .to("#title-05", { y: 0, autoAlpha: 1, duration: 2.2 }, 24.2)
+      .to("#ui-s5", { y: 0, autoAlpha: 1, duration: 2.2 }, 24.4)
+
+      // --- CENA 05 PLATEAU (26.8 -> 30.2) ---
+      .addLabel("scene-05", 28.5)
+      .to("#bg-sharp", { scale: 1.02, duration: 3.4 }, 26.8)
+
+      // --- TRANSIÇÃO 05 -> 06 (30.2 -> 33.8) ---
+      .to("#ui-s5", { y: 22, autoAlpha: 0, duration: 1.8 }, 30.2)
+      .to("#title-05", { y: -18, autoAlpha: 0, duration: 1.8 }, 30.2)
+      .to("#bg-blur", { opacity: 0.48, duration: 2.2 }, 30.6)
+      .to("#bg-sunset-wash", { opacity: 0.08, duration: 2.2 }, 30.6)
+
+      // Reposiciona #dog-s1 enquanto autoAlpha === 0 antes da Cena 07
+      .to("#dog-s1", { xPercent: 0, yPercent: 8, scale: 0.96, autoAlpha: 0, duration: 0.04 }, 32.4)
+
+      .to("#title-06", { y: 0, autoAlpha: 1, duration: 2.0 }, 31.6)
+      .to("#ui-s6", { y: 0, autoAlpha: 1, duration: 2.0 }, 31.8)
+
+      // --- CENA 06 PLATEAU (33.8 -> 36.8) ---
+      .addLabel("scene-06", 35.3)
+      .to("#bg-sharp", { scale: 1.01, duration: 3.0 }, 33.8)
+
+      // --- TRANSIÇÃO 06 -> 07 (36.8 -> 40.4) ---
+      .to("#ui-s6", { y: 22, autoAlpha: 0, duration: 1.6 }, 36.8)
+      .to("#title-06", { y: -18, autoAlpha: 0, duration: 1.6 }, 36.8)
+      .to("#bg-blur", { opacity: 0, duration: 2.4 }, 37.2)
+      .to("#bg-sunset-wash", { opacity: 0, duration: 2.4 }, 37.2)
+      .to("#bg-sharp", { scale: 1, duration: 2.4 }, 37.2)
+
+      .to("#title-07", { y: 0, autoAlpha: 1, duration: 2.2 }, 37.8)
+      .to("#dog-s1", { xPercent: 0, yPercent: 0, scale: 1, autoAlpha: 1, duration: 2.4 }, 37.8)
+      .to("#fg-left", { xPercent: 0, yPercent: 0, autoAlpha: 0.45, duration: 2.4 }, 37.8)
+      .to("#fg-right", { xPercent: 0, yPercent: 0, autoAlpha: 0.45, duration: 2.4 }, 37.8)
+      .to("#ui-s7", { y: 0, autoAlpha: 1, duration: 2.0 }, 38.4)
+
+      // --- CENA 07 PLATEAU (40.4 -> 42.0) ---
+      .addLabel("scene-07", 41.4)
+      .to("#dog-s1", { scale: 1.015, duration: 1.6 }, 40.4);
+
+    syncTimelineState();
   });
 
   const refreshAfterReady = () => ScrollTrigger.refresh();

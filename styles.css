@@ -4,7 +4,7 @@
   --gold-accent: #ECC054;
   --gold-bright: #FFD77A;
   --amber-border: rgba(255, 202, 112, 0.82);
-  --amber-bg: rgba(132, 52, 10, 0.78);
+  --amber-bg: rgba(132, 52, 10, 0.80);
   --glass-bg: rgba(28, 19, 10, 0.46);
   --glass-border: rgba(255, 240, 210, 0.30);
   --glass-highlight: inset 0 1px 0 rgba(255, 250, 232, 0.22);
@@ -122,10 +122,54 @@ body {
 }
 
 /* ==========================================================================
-   CENÁRIO FIXO CONTÍNUO (100lvh IMUNE À BARRA DE ENDEREÇO)
+   PALCO FIXO ÚNICO (#stage) + TRILHO CURTO (#scroll-track) — ZERO pin: true
+   ========================================================================== */
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#scroll-track {
+  position: relative;
+  width: 100%;
+  height: 560vh;
+  height: 560lvh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (min-width: 901px) {
+  #scroll-track {
+    height: 650vh;
+  }
+}
+
+.stage-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  z-index: 10;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .stage-frame {
+    max-width: 480px;
+  }
+}
+
+/* ==========================================================================
+   CAMADA 1: CENÁRIO FIXO CONTÍNUO (100lvh IMUNE À BARRA DE ENDEREÇO)
    ========================================================================== */
 .layer-bg {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
@@ -217,46 +261,21 @@ body {
 }
 
 /* ==========================================================================
-   FLUXO VERTICAL NATURAL: 7 SEÇÕES DE 100svh (ZERO pin: true)
-   ========================================================================== */
-#story-flow {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-}
-
-.scene {
-  position: relative;
-  width: 100%;
-  height: 100svh;
-  min-height: 100svh;
-  overflow: clip;
-}
-
-.stage-frame {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  margin: 0 auto;
-  container-type: inline-size;
-}
-
-@media (min-width: 768px) {
-  .stage-frame {
-    max-width: 480px;
-  }
-}
-
-/* ==========================================================================
    CAMADA 2: TIPOGRAFIA MONUMENTAL ATRÁS DAS ORELHAS (z-index 20)
    ========================================================================== */
+.layer-titles {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
 .hero-display {
   position: absolute;
   left: 2%;
   right: 2%;
   top: 20svh;
   margin: 0;
-  z-index: 20;
   font-family: var(--font-display);
   font-weight: 400;
   font-style: normal;
@@ -288,12 +307,12 @@ body {
 }
 
 .hero-display--left {
-  top: 20svh;
+  top: 19.5svh;
   left: 5%;
   right: auto;
-  width: 60%;
+  width: 61%;
   text-align: left;
-  font-size: 10.6cqi;
+  font-size: 9.8cqi;
   line-height: 0.92;
 }
 
@@ -304,8 +323,8 @@ body {
 }
 
 .hero-display--s6 {
-  top: 12svh;
-  font-size: 21cqi;
+  top: 11.5svh;
+  font-size: 20.5cqi;
   line-height: 0.9;
 }
 
@@ -314,8 +333,15 @@ body {
   font-size: 19cqi;
 }
 
+.title-hidden,
+.dog-hidden,
+.ui-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* ==========================================================================
-   CAMADA 3: RECORTES ILUMINADOS + SPLIT CENA 02 (z-index 30)
+   CAMADA 3: RECORTES ILUMINADOS COMPARTILHADOS + SPLIT CENA 02 (z-index 30)
    ========================================================================== */
 .layer-dogs {
   position: absolute;
@@ -341,6 +367,7 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  will-change: opacity;
 }
 
 .s2-half {
@@ -364,7 +391,6 @@ body {
   right: auto;
   width: 200%;
   max-width: none;
-  transform: translate3d(-23%, 9%, 0) scale(1.04);
 }
 
 .dog-plate--half-right {
@@ -372,7 +398,6 @@ body {
   right: 0;
   width: 200%;
   max-width: none;
-  transform: translate3d(22%, 9%, 0) scale(1.04);
 }
 
 .s2-divider {
@@ -381,7 +406,6 @@ body {
   top: 35svh;
   bottom: 10svh;
   width: 2px;
-  transform: translateX(-50%);
   transform-origin: center top;
   background: linear-gradient(
     180deg,
@@ -409,9 +433,9 @@ body {
   position: absolute;
   bottom: 0;
   width: 52%;
-  height: 100svh;
+  height: 100%;
   object-fit: contain;
-  opacity: 0.45;
+  opacity: 0.48;
   will-change: transform, opacity;
   user-select: none;
 }
@@ -426,19 +450,61 @@ body {
   object-position: right bottom;
 }
 
+@media (min-width: 768px) {
+  .layer-fg-flowers {
+    left: calc(50% - 50vw);
+    right: calc(50% - 50vw);
+    width: 100vw;
+  }
+
+  .fg-curtain {
+    width: clamp(240px, 26vw, 420px);
+    object-fit: cover;
+  }
+
+  .fg-curtain--left {
+    left: -2%;
+    -webkit-mask-image: linear-gradient(90deg, #000 76%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 76%, transparent 100%);
+  }
+
+  .fg-curtain--right {
+    right: -2%;
+    -webkit-mask-image: linear-gradient(270deg, #000 76%, transparent 100%);
+    mask-image: linear-gradient(270deg, #000 76%, transparent 100%);
+  }
+}
+
 /* ==========================================================================
-   CAMADA 5: INTERFACE EM VIDRO FOSCO E DOCK INFERIOR (z-index 50)
+   CAMADA 5: INTERFACE EM VIDRO FOSCO (SOMENTE A CENA ATIVA RECEBE TOQUES)
    ========================================================================== */
-.scene-ui {
+.layer-ui {
   position: absolute;
   inset: 0;
   z-index: 50;
   pointer-events: none;
 }
 
+.scene-ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
 .scene-ui button,
 .scene-ui a,
-.s5-scroller {
+.scene-ui .glass-card,
+.scene-ui .s5-scroller,
+.scene-ui .s5-controls {
+  pointer-events: none;
+}
+
+.scene-ui.is-interactive button,
+.scene-ui.is-interactive a,
+.scene-ui.is-interactive .glass-card,
+.scene-ui.is-interactive .s5-scroller,
+.scene-ui.is-interactive .s5-controls {
   pointer-events: auto;
 }
 
@@ -452,11 +518,6 @@ body {
   align-items: center;
   gap: 8px;
   pointer-events: none;
-}
-
-.bottom-dock button,
-.bottom-dock .glass-card {
-  pointer-events: auto;
 }
 
 .bottom-dock--s7 {
@@ -868,7 +929,7 @@ body {
   font-size: 0.81rem;
   font-weight: 500;
   line-height: 1.38;
-  color: #FFF1DE;
+  color: #FFF3E0;
 }
 
 /* ==========================================================================
@@ -903,6 +964,7 @@ body {
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   padding-inline: calc((100% - min(82cqi, 330px)) / 2);
   padding-block: 6px;
@@ -983,7 +1045,6 @@ body {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  pointer-events: auto;
 }
 
 .s5-arrow {
@@ -1054,7 +1115,7 @@ body {
   position: absolute;
   left: 16px;
   right: 16px;
-  top: 23.5svh;
+  top: 22.5svh;
   display: flex;
   justify-content: center;
   gap: 8px;
@@ -1089,7 +1150,10 @@ body {
   position: absolute;
   left: 16px;
   right: 16px;
-  top: 31svh;
+  top: 30svh;
+  max-height: 58svh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   width: auto;
   padding: 18px 18px 18px;
   border-radius: 22px;
@@ -1208,6 +1272,76 @@ body {
   .scroll-cue__chevron,
   .dust {
     animation: none;
+  }
+
+  #scroll-track {
+    display: none;
+  }
+
+  #stage {
+    position: relative;
+    inset: auto;
+    height: auto;
+    overflow: visible;
+    padding: 72px 0 40px;
+    pointer-events: auto;
+  }
+
+  .layer-bg {
+    position: fixed;
+  }
+
+  .layer-dogs,
+  .layer-fg-flowers {
+    display: none;
+  }
+
+  .layer-ui {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 0 16px;
+    pointer-events: auto;
+  }
+
+  .scene-ui {
+    position: relative;
+    inset: auto;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: auto;
+  }
+
+  .scene-ui button,
+  .scene-ui a,
+  .scene-ui .glass-card,
+  .scene-ui .s5-scroller,
+  .scene-ui .s5-controls {
+    pointer-events: auto;
+  }
+
+  .bottom-dock,
+  .s5-rule-wrap,
+  .s5-scroller,
+  .s5-footer,
+  .summary-tabs,
+  .summary-card,
+  .s7-pills-wrap,
+  .curve-stage {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+  }
+
+  .layer-titles {
+    display: none;
   }
 
   .summary-panel[hidden] {

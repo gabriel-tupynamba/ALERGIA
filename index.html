@@ -7,7 +7,7 @@
   <title>Pra você, Tia — O mistério do abraço</title>
   <meta
     name="description"
-    content="Uma história interativa para entender por que só o abraço da sua Pitbull e do Rottweiler dá alergia no rosto — e como descobrir o motivo com calma."
+    content="Uma história interativa para entender por que só o abraço da sua Pitbull e do Rottweiler faz seu rosto inchar — e como descobrir o motivo com calma."
   >
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,68 +42,131 @@
     </div>
   </header>
 
-  <!-- CENÁRIO FIXO CONTÍNUO (100lvh imune à barra de endereço, crossfade só em opacity) -->
-  <div id="bg-backdrop" class="layer-bg" aria-hidden="true">
-    <img
-      id="bg-sharp"
-      class="bg-media"
-      src="assets/processed/bg-sunflowers.jpg"
-      alt=""
-      decoding="async"
-      fetchpriority="high"
-    >
-    <img
-      id="bg-blur"
-      class="bg-media"
-      src="assets/processed/bg-sunflowers-blur.jpg"
-      alt=""
-      decoding="async"
-    >
-    <div id="bg-sunset-wash" class="bg-sunset-wash"></div>
-    <div id="bg-vignette" class="bg-vignette"></div>
-    <div id="golden-particles" class="golden-particles">
-      <span class="dust dust--1"></span>
-      <span class="dust dust--2"></span>
-      <span class="dust dust--3"></span>
-      <span class="dust dust--4"></span>
-      <span class="dust dust--5"></span>
-      <span class="dust dust--6"></span>
-      <span class="dust dust--7"></span>
-      <span class="dust dust--8"></span>
-      <span class="dust dust--9"></span>
-      <span class="dust dust--10"></span>
-      <span class="dust dust--11"></span>
-      <span class="dust dust--12"></span>
+  <!-- PALCO FIXO ÚNICO (ZERO pin: true — todas as cenas se transformam no mesmo lugar) -->
+  <main id="stage" aria-label="História interativa sobre alergia no abraço">
+
+    <!-- CAMADA 1: CENÁRIO CONTÍNUO (100lvh imune à barra de endereço mobile) -->
+    <div id="bg-backdrop" class="layer-bg" aria-hidden="true">
+      <img
+        id="bg-sharp"
+        class="bg-media"
+        src="assets/processed/bg-sunflowers.jpg"
+        alt=""
+        decoding="async"
+        fetchpriority="high"
+      >
+      <img
+        id="bg-blur"
+        class="bg-media"
+        src="assets/processed/bg-sunflowers-blur.jpg"
+        alt=""
+        decoding="async"
+      >
+      <div id="bg-sunset-wash" class="bg-sunset-wash"></div>
+      <div id="bg-vignette" class="bg-vignette"></div>
+      <div id="golden-particles" class="golden-particles">
+        <span class="dust dust--1"></span>
+        <span class="dust dust--2"></span>
+        <span class="dust dust--3"></span>
+        <span class="dust dust--4"></span>
+        <span class="dust dust--5"></span>
+        <span class="dust dust--6"></span>
+        <span class="dust dust--7"></span>
+        <span class="dust dust--8"></span>
+        <span class="dust dust--9"></span>
+        <span class="dust dust--10"></span>
+        <span class="dust dust--11"></span>
+        <span class="dust dust--12"></span>
+      </div>
     </div>
-  </div>
 
-  <!-- FLUXO VERTICAL NATURAL: 7 CENAS DE 100svh (ZERO pin: true) -->
-  <main id="story-flow" aria-label="História interativa sobre alergia no abraço">
-
-    <!-- ================================================================
-         CENA 01 / 07 — O MISTÉRIO DO ABRAÇO
-         ================================================================ -->
-    <section class="scene scene--01" id="scene-01" data-scene="01" aria-labelledby="title-01">
-      <div class="stage-frame">
+    <div class="stage-frame">
+      <!-- CAMADA 2: TIPOGRAFIA MONUMENTAL ATRÁS DAS ORELHAS (z-index 20) -->
+      <div class="layer-titles">
         <h1 class="hero-display" id="title-01">O MISTÉRIO<br>DO ABRAÇO</h1>
+        <h2 class="hero-display title-hidden" id="title-02">O TIPO<br>DE PELO</h2>
+        <h2 class="hero-display title-hidden" id="title-03">O QUE VEM<br>NO PELO</h2>
+        <h2 class="hero-display hero-display--left title-hidden" id="title-04">A SENSIBILIDADE<br>PODE AUMENTAR</h2>
+        <h2 class="hero-display hero-display--s5 title-hidden" id="title-05">TESTES QUE VOCÊ<br>PODE FAZER</h2>
+        <h2 class="hero-display hero-display--s6 title-hidden" id="title-06">EM RESUMO</h2>
+        <h2 class="hero-display hero-display--s7 title-hidden" id="title-07">SEM PERDER<br>O CARINHO</h2>
+      </div>
 
-        <div class="layer-dogs">
-          <img
-            id="dog-s1"
-            class="dog-plate"
-            src="assets/processed/pitbull-01.png"
-            alt="Pitbull fêmea caramelo e branca sorrindo no campo de girassóis"
-            decoding="async"
-            fetchpriority="high"
-          >
+      <!-- CAMADA 3: RECORTES ILUMINADOS COMPARTILHADOS (z-index 30) -->
+      <div class="layer-dogs">
+        <img
+          id="dog-s1"
+          class="dog-plate"
+          src="assets/processed/pitbull-01.png"
+          alt="Pitbull fêmea caramelo e branca sorrindo no campo de girassóis"
+          decoding="async"
+          fetchpriority="high"
+        >
+
+        <div class="s2-split dog-hidden" id="s2-split">
+          <div class="s2-half s2-half--left">
+            <img
+              id="dog-s2-pitbull"
+              class="dog-plate dog-plate--half-left"
+              src="assets/processed/pitbull-02.png"
+              alt="Pitbull fêmea de perfil mostrando os fios curtos e firmes"
+              decoding="async"
+            >
+          </div>
+          <div class="s2-half s2-half--right">
+            <img
+              id="dog-s2-poodle"
+              class="dog-plate dog-plate--half-right"
+              src="assets/processed/poodle-02.png"
+              alt="Poodle creme de pelos cacheados macios iluminado pelo pôr do sol"
+              decoding="async"
+            >
+          </div>
         </div>
+        <div id="s2-divider" class="s2-divider dog-hidden" aria-hidden="true"></div>
 
-        <div class="layer-fg-flowers" aria-hidden="true">
-          <img class="fg-curtain fg-curtain--left" src="assets/processed/fg-sunflowers-left.png" alt="" decoding="async">
-          <img class="fg-curtain fg-curtain--right" src="assets/processed/fg-sunflowers-right.png" alt="" decoding="async">
-        </div>
+        <img
+          id="dog-s3"
+          class="dog-plate dog-hidden"
+          src="assets/processed/pitbull-03.png"
+          alt="Close da Pitbull fêmea sorrindo no campo dourado"
+          decoding="async"
+        >
 
-        <div class="scene-ui">
+        <img
+          id="dog-s4"
+          class="dog-plate dog-hidden"
+          src="assets/processed/pitbull-04.png"
+          alt="Pitbull calma e atenta em contraluz de fim de tarde"
+          decoding="async"
+        >
+      </div>
+
+      <!-- CAMADA 4: GIRASSÓIS DESFOCADOS EM PRIMEIRO PLANO (z-index 40) -->
+      <div class="layer-fg-flowers" aria-hidden="true">
+        <img
+          id="fg-left"
+          class="fg-curtain fg-curtain--left"
+          src="assets/processed/fg-sunflowers-left.png"
+          alt=""
+          decoding="async"
+        >
+        <img
+          id="fg-right"
+          class="fg-curtain fg-curtain--right"
+          src="assets/processed/fg-sunflowers-right.png"
+          alt=""
+          decoding="async"
+        >
+      </div>
+
+      <!-- CAMADA 5: OVERLAYS DE INTERFACE DAS 7 CENAS (z-index 50) -->
+      <div class="layer-ui">
+
+        <!-- ============================================================
+             CENA 01 / 07 — O MISTÉRIO DO ABRAÇO
+             ============================================================ -->
+        <section class="scene-ui is-interactive" id="ui-s1" data-scene="01" aria-label="Cena 01: O mistério do abraço">
           <div class="bottom-dock">
             <div class="glass-card glass-card--s1">
               <p class="eyebrow-warm">Pra você, Tia</p>
@@ -118,42 +181,12 @@
               <span>Role para explorar</span>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- ================================================================
-         CENA 02 / 07 — O TIPO DE PELO (ALTERNADOR TOCÁVEL INSTANTÂNEO)
-         ================================================================ -->
-    <section class="scene scene--02" id="scene-02" data-scene="02" aria-labelledby="title-02">
-      <div class="stage-frame">
-        <h2 class="hero-display" id="title-02">O TIPO<br>DE PELO</h2>
-
-        <div class="layer-dogs">
-          <div class="s2-split" id="s2-split">
-            <div class="s2-half s2-half--left">
-              <img
-                id="dog-s2-pitbull"
-                class="dog-plate dog-plate--half-left"
-                src="assets/processed/pitbull-02.png"
-                alt="Pitbull fêmea de perfil mostrando os fios curtos e firmes"
-                decoding="async"
-              >
-            </div>
-            <div class="s2-half s2-half--right">
-              <img
-                id="dog-s2-poodle"
-                class="dog-plate dog-plate--half-right"
-                src="assets/processed/poodle-02.png"
-                alt="Poodle creme de pelos cacheados macios iluminado pelo pôr do sol"
-                decoding="async"
-              >
-            </div>
-          </div>
-          <div id="s2-divider" class="s2-divider" aria-hidden="true"></div>
-        </div>
-
-        <div class="scene-ui">
+        <!-- ============================================================
+             CENA 02 / 07 — O TIPO DE PELO
+             ============================================================ -->
+        <section class="scene-ui ui-hidden" id="ui-s2" data-scene="02" aria-label="Cena 02: O tipo de pelo">
           <button
             type="button"
             class="pin-badge pin-badge--left is-active"
@@ -191,28 +224,12 @@
 
             <span class="scene-down-cue" aria-hidden="true">↓</span>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- ================================================================
-         CENA 03 / 07 — O QUE VEM NO PELO (HOTSPOTS ATIVOS IMEDIATOS)
-         ================================================================ -->
-    <section class="scene scene--03" id="scene-03" data-scene="03" aria-labelledby="title-03">
-      <div class="stage-frame">
-        <h2 class="hero-display" id="title-03">O QUE VEM<br>NO PELO</h2>
-
-        <div class="layer-dogs">
-          <img
-            id="dog-s3"
-            class="dog-plate"
-            src="assets/processed/pitbull-03.png"
-            alt="Close da Pitbull fêmea sorrindo no campo dourado"
-            decoding="async"
-          >
-        </div>
-
-        <div class="scene-ui" id="ui-s3">
+        <!-- ============================================================
+             CENA 03 / 07 — O QUE VEM NO PELO (3 HOTSPOTS +)
+             ============================================================ -->
+        <section class="scene-ui ui-hidden" id="ui-s3" data-scene="03" aria-label="Cena 03: O que vem no pelo">
           <button
             type="button"
             class="hotspot hotspot--perfume"
@@ -264,28 +281,12 @@
             </div>
             <span class="scene-down-cue" aria-hidden="true">↓</span>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- ================================================================
-         CENA 04 / 07 — A SENSIBILIDADE PODE AUMENTAR
-         ================================================================ -->
-    <section class="scene scene--04" id="scene-04" data-scene="04" aria-labelledby="title-04">
-      <div class="stage-frame">
-        <h2 class="hero-display hero-display--left" id="title-04">A SENSIBILIDADE<br>PODE AUMENTAR</h2>
-
-        <div class="layer-dogs">
-          <img
-            id="dog-s4"
-            class="dog-plate"
-            src="assets/processed/pitbull-04.png"
-            alt="Pitbull calma e atenta em contraluz de fim de tarde"
-            decoding="async"
-          >
-        </div>
-
-        <div class="scene-ui">
+        <!-- ============================================================
+             CENA 04 / 07 — A SENSIBILIDADE PODE AUMENTAR
+             ============================================================ -->
+        <section class="scene-ui ui-hidden" id="ui-s4" data-scene="04" aria-label="Cena 04: A sensibilidade pode aumentar">
           <div class="curve-stage" id="s4-curve-wrap">
             <svg
               id="memory-svg"
@@ -369,18 +370,12 @@
             </div>
             <span class="scene-down-cue" aria-hidden="true">↓</span>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- ================================================================
-         CENA 05 / 07 — TESTES QUE VOCÊ PODE FAZER (SWIPE HORIZONTAL NATIVO)
-         ================================================================ -->
-    <section class="scene scene--05" id="scene-05" data-scene="05" aria-labelledby="title-05">
-      <div class="stage-frame">
-        <h2 class="hero-display hero-display--s5" id="title-05">TESTES QUE VOCÊ<br>PODE FAZER</h2>
-
-        <div class="scene-ui">
+        <!-- ============================================================
+             CENA 05 / 07 — TESTES QUE VOCÊ PODE FAZER (SWIPE HORIZONTAL NATIVO)
+             ============================================================ -->
+        <section class="scene-ui ui-hidden" id="ui-s5" data-scene="05" aria-label="Cena 05: Testes que você pode fazer">
           <div class="s5-rule-wrap">
             <span class="glass-pill glass-pill--rule">Nunca teste no rosto · só no antebraço · 1 por vez</span>
           </div>
@@ -451,18 +446,12 @@
             <p class="s5-swipe-hint">Arraste pro lado →</p>
             <span class="scene-down-cue" aria-hidden="true">↓</span>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- ================================================================
-         CENA 06 / 07 — EM RESUMO (2 ABAS INSTANTÂNEAS)
-         ================================================================ -->
-    <section class="scene scene--06" id="scene-06" data-scene="06" aria-labelledby="title-06">
-      <div class="stage-frame">
-        <h2 class="hero-display hero-display--s6" id="title-06">EM RESUMO</h2>
-
-        <div class="scene-ui">
+        <!-- ============================================================
+             CENA 06 / 07 — EM RESUMO (2 ABAS INSTANTÂNEAS)
+             ============================================================ -->
+        <section class="scene-ui ui-hidden" id="ui-s6" data-scene="06" aria-label="Cena 06: Em resumo">
           <div class="summary-tabs" id="summary-tabs" role="tablist" aria-label="Abas do resumo">
             <button
               type="button"
@@ -517,33 +506,12 @@
           <div class="bottom-dock bottom-dock--cue-only">
             <span class="scene-down-cue" aria-hidden="true">↓</span>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- ================================================================
-         CENA 07 / 07 — SEM PERDER O CARINHO + FECHAMENTO PESSOAL
-         ================================================================ -->
-    <section class="scene scene--07" id="scene-07" data-scene="07" aria-labelledby="title-07">
-      <div class="stage-frame">
-        <h2 class="hero-display hero-display--s7" id="title-07">SEM PERDER<br>O CARINHO</h2>
-
-        <div class="layer-dogs">
-          <img
-            id="dog-s7"
-            class="dog-plate"
-            src="assets/processed/pitbull-01.png"
-            alt="Pitbull fêmea sorrindo no campo de girassóis"
-            decoding="async"
-          >
-        </div>
-
-        <div class="layer-fg-flowers" aria-hidden="true">
-          <img class="fg-curtain fg-curtain--left" src="assets/processed/fg-sunflowers-left.png" alt="" decoding="async">
-          <img class="fg-curtain fg-curtain--right" src="assets/processed/fg-sunflowers-right.png" alt="" decoding="async">
-        </div>
-
-        <div class="scene-ui">
+        <!-- ============================================================
+             CENA 07 / 07 — SEM PERDER O CARINHO + FECHAMENTO PESSOAL
+             ============================================================ -->
+        <section class="scene-ui ui-hidden" id="ui-s7" data-scene="07" aria-label="Cena 07: Sem perder o carinho">
           <div class="s7-pills-wrap">
             <div class="s7-pills-row">
               <span class="glass-pill glass-pill--care">Escovar lá fora</span>
@@ -567,10 +535,13 @@
               Voltar ao começo ↑
             </button>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
+      </div>
+    </div>
   </main>
+
+  <!-- TRILHO DE SCROLL LEVE (SEM pin: true): controla a timeline única do palco -->
+  <div id="scroll-track" aria-hidden="true"></div>
 </body>
 </html>
