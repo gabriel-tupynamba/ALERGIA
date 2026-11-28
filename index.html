@@ -7,7 +7,7 @@
   <title>Pra você, Tia — O mistério do abraço</title>
   <meta
     name="description"
-    content="Uma história interativa controlada pelo scroll para entender por que só o abraço da sua Pitbull e do Rottweiler dá alergia no rosto — e como descobrir o motivo com calma."
+    content="Uma história interativa para entender por que só o abraço da sua Pitbull e do Rottweiler dá alergia no rosto — e como descobrir o motivo com calma."
   >
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,12 +22,12 @@
   <script defer src="script.js"></script>
 </head>
 <body>
-  <!-- Barra finíssima dourada no topo estilo player -->
+  <!-- Barra finíssima dourada no topo -->
   <div class="cinema-progress" aria-hidden="true">
     <div class="cinema-progress__fill" id="player-progress-fill"></div>
   </div>
 
-  <!-- Pílula flutuante centralizada no topo fiel às referências (07 cenas) -->
+  <!-- Pílula flutuante centralizada no topo (7 cenas) -->
   <header class="scene-hud" aria-label="Progresso da história">
     <div class="hud-pill" id="hud-pill">
       <span class="hud-dots hud-dots--left" aria-hidden="true">
@@ -42,184 +42,182 @@
     </div>
   </header>
 
-  <!-- PALCO FIXO ÚNICO (100svh) — UM FILME CONTÍNUO EM 4+1 CAMADAS -->
-  <main id="cinema-stage" aria-label="História interativa sobre alergia no abraço">
-    <!-- CAMADA 1: CENÁRIO VIVO DE GIRASSÓIS, DESFOQUE CREMOSO E LUZ SOLAR -->
-    <div class="layer-bg" aria-hidden="true">
-      <img
-        id="bg-sharp"
-        class="bg-media"
-        src="assets/processed/bg-sunflowers.jpg"
-        alt=""
-        decoding="async"
-        fetchpriority="high"
-      >
-      <img
-        id="bg-blur"
-        class="bg-media"
-        src="assets/processed/bg-sunflowers-blur.jpg"
-        alt=""
-        decoding="async"
-      >
-      <div id="bg-sunset-wash" class="bg-sunset-wash"></div>
-      <div id="bg-vignette" class="bg-vignette"></div>
-      <div id="golden-particles" class="golden-particles">
-        <span class="dust dust--1"></span>
-        <span class="dust dust--2"></span>
-        <span class="dust dust--3"></span>
-        <span class="dust dust--4"></span>
-        <span class="dust dust--5"></span>
-        <span class="dust dust--6"></span>
-        <span class="dust dust--7"></span>
-        <span class="dust dust--8"></span>
-        <span class="dust dust--9"></span>
-        <span class="dust dust--10"></span>
-        <span class="dust dust--11"></span>
-        <span class="dust dust--12"></span>
-      </div>
+  <!-- CENÁRIO FIXO CONTÍNUO (100lvh imune à barra de endereço, crossfade só em opacity) -->
+  <div id="bg-backdrop" class="layer-bg" aria-hidden="true">
+    <img
+      id="bg-sharp"
+      class="bg-media"
+      src="assets/processed/bg-sunflowers.jpg"
+      alt=""
+      decoding="async"
+      fetchpriority="high"
+    >
+    <img
+      id="bg-blur"
+      class="bg-media"
+      src="assets/processed/bg-sunflowers-blur.jpg"
+      alt=""
+      decoding="async"
+    >
+    <div id="bg-sunset-wash" class="bg-sunset-wash"></div>
+    <div id="bg-vignette" class="bg-vignette"></div>
+    <div id="golden-particles" class="golden-particles">
+      <span class="dust dust--1"></span>
+      <span class="dust dust--2"></span>
+      <span class="dust dust--3"></span>
+      <span class="dust dust--4"></span>
+      <span class="dust dust--5"></span>
+      <span class="dust dust--6"></span>
+      <span class="dust dust--7"></span>
+      <span class="dust dust--8"></span>
+      <span class="dust dust--9"></span>
+      <span class="dust dust--10"></span>
+      <span class="dust dust--11"></span>
+      <span class="dust dust--12"></span>
     </div>
+  </div>
 
-    <!-- MOLDURA CENTRAL (100% NO MOBILE; CENTRADA NO DESKTOP) -->
-    <div class="stage-frame">
-      <!-- CAMADA 2: TIPOGRAFIA MONUMENTAL ATRÁS DAS ORELHAS (z-index 20) -->
-      <div class="layer-titles">
+  <!-- FLUXO VERTICAL NATURAL: 7 CENAS DE 100svh (ZERO pin: true) -->
+  <main id="story-flow" aria-label="História interativa sobre alergia no abraço">
+
+    <!-- ================================================================
+         CENA 01 / 07 — O MISTÉRIO DO ABRAÇO
+         ================================================================ -->
+    <section class="scene scene--01" id="scene-01" data-scene="01" aria-labelledby="title-01">
+      <div class="stage-frame">
         <h1 class="hero-display" id="title-01">O MISTÉRIO<br>DO ABRAÇO</h1>
-        <h2 class="hero-display" id="title-02" aria-hidden="true">O TIPO<br>DE PELO</h2>
-        <h2 class="hero-display" id="title-03" aria-hidden="true">O QUE VEM<br>NO PELO</h2>
-        <h2 class="hero-display hero-display--left" id="title-04" aria-hidden="true">A SENSIBILIDADE<br>PODE AUMENTAR</h2>
-        <h2 class="hero-display hero-display--s5" id="title-05" aria-hidden="true">TESTES QUE VOCÊ<br>PODE FAZER</h2>
-        <h2 class="hero-display hero-display--s6" id="title-06" aria-hidden="true">EM RESUMO</h2>
-        <h2 class="hero-display hero-display--s7" id="title-07" aria-hidden="true">SEM PERDER<br>O CARINHO</h2>
-      </div>
 
-      <!-- CAMADA 3: 5 RECORTES ILUMINADOS FULL-FRAME + DIVISÓRIA LUMINOSA (z-index 30) -->
-      <div class="layer-dogs">
-        <img
-          id="dog-s1"
-          class="dog-plate"
-          src="assets/processed/pitbull-01.png"
-          alt="Pitbull fêmea caramelo e branca sorrindo no campo de girassóis"
-          decoding="async"
-          fetchpriority="high"
-        >
+        <div class="layer-dogs">
+          <img
+            id="dog-s1"
+            class="dog-plate"
+            src="assets/processed/pitbull-01.png"
+            alt="Pitbull fêmea caramelo e branca sorrindo no campo de girassóis"
+            decoding="async"
+            fetchpriority="high"
+          >
+        </div>
 
-        <div class="s2-split" id="s2-split">
-          <div class="s2-half s2-half--left">
-            <img
-              id="dog-s2-pitbull"
-              class="dog-plate dog-plate--half-left"
-              src="assets/processed/pitbull-02.png"
-              alt="Pitbull fêmea de perfil mostrando os fios curtos e firmes"
-              decoding="async"
-            >
-          </div>
-          <div class="s2-half s2-half--right">
-            <img
-              id="dog-s2-poodle"
-              class="dog-plate dog-plate--half-right"
-              src="assets/processed/poodle-02.png"
-              alt="Poodle creme de pelos cacheados macios iluminado pelo pôr do sol"
-              decoding="async"
-            >
+        <div class="layer-fg-flowers" aria-hidden="true">
+          <img class="fg-curtain fg-curtain--left" src="assets/processed/fg-sunflowers-left.png" alt="" decoding="async">
+          <img class="fg-curtain fg-curtain--right" src="assets/processed/fg-sunflowers-right.png" alt="" decoding="async">
+        </div>
+
+        <div class="scene-ui">
+          <div class="bottom-dock">
+            <div class="glass-card glass-card--s1">
+              <p class="eyebrow-warm">Pra você, Tia</p>
+              <p class="card-copy">
+                Por que o abraço da sua <strong>Pitbull</strong> e do <strong>Rottweiler</strong> faz seu rosto inchar — e o do Poodle não? Quase nunca é alergia à raça.
+              </p>
+            </div>
+            <div class="scroll-cue" id="s1-cue">
+              <svg class="scroll-cue__chevron" width="20" height="12" viewBox="0 0 22 14" fill="none" aria-hidden="true">
+                <path d="M2 2.5L11 11.5L20 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Role para explorar</span>
+            </div>
           </div>
         </div>
-        <div id="s2-divider" class="s2-divider" aria-hidden="true"></div>
-
-        <img
-          id="dog-s3"
-          class="dog-plate"
-          src="assets/processed/pitbull-03.png"
-          alt="Close da Pitbull fêmea sorrindo no campo dourado"
-          decoding="async"
-        >
-
-        <img
-          id="dog-s4"
-          class="dog-plate"
-          src="assets/processed/pitbull-04.png"
-          alt="Pitbull calma e atenta em contraluz de fim de tarde"
-          decoding="async"
-        >
       </div>
+    </section>
 
-      <!-- CAMADA 4: GIRASSÓIS DESFOCADOS EM PRIMEIRO PLANO COMO CORTINA (z-index 40) -->
-      <div class="layer-fg-flowers" aria-hidden="true">
-        <img
-          id="fg-left"
-          class="fg-curtain fg-curtain--left"
-          src="assets/processed/fg-sunflowers-left.png"
-          alt=""
-          decoding="async"
-        >
-        <img
-          id="fg-right"
-          class="fg-curtain fg-curtain--right"
-          src="assets/processed/fg-sunflowers-right.png"
-          alt=""
-          decoding="async"
-        >
-      </div>
+    <!-- ================================================================
+         CENA 02 / 07 — O TIPO DE PELO (ALTERNADOR TOCÁVEL INSTANTÂNEO)
+         ================================================================ -->
+    <section class="scene scene--02" id="scene-02" data-scene="02" aria-labelledby="title-02">
+      <div class="stage-frame">
+        <h2 class="hero-display" id="title-02">O TIPO<br>DE PELO</h2>
 
-      <!-- CAMADA 5: INTERFACE EM VIDRO FOSCO LEVE E INTERAÇÕES (z-index 50) -->
-      <div class="layer-ui">
-
-        <!-- ============================================================
-             CENA 01 — ABERTURA LIMPA + TRANSIÇÃO GANCHO
-             ============================================================ -->
-        <section class="scene-ui scene-ui--01 is-interactive" id="ui-s1" aria-label="Cena 1: O mistério do abraço">
-          <div class="scroll-cue" id="s1-cue">
-            <svg class="scroll-cue__chevron" width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden="true">
-              <path d="M2 2.5L11 11.5L20 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>Role para explorar</span>
+        <div class="layer-dogs">
+          <div class="s2-split" id="s2-split">
+            <div class="s2-half s2-half--left">
+              <img
+                id="dog-s2-pitbull"
+                class="dog-plate dog-plate--half-left"
+                src="assets/processed/pitbull-02.png"
+                alt="Pitbull fêmea de perfil mostrando os fios curtos e firmes"
+                decoding="async"
+              >
+            </div>
+            <div class="s2-half s2-half--right">
+              <img
+                id="dog-s2-poodle"
+                class="dog-plate dog-plate--half-right"
+                src="assets/processed/poodle-02.png"
+                alt="Poodle creme de pelos cacheados macios iluminado pelo pôr do sol"
+                decoding="async"
+              >
+            </div>
           </div>
+          <div id="s2-divider" class="s2-divider" aria-hidden="true"></div>
+        </div>
 
-          <div class="glass-card glass-card--bottom" id="s1-hook">
-            <p class="eyebrow-warm">Pra você, Tia</p>
-            <p class="card-copy">
-              Por que o abraço da sua <strong>Pitbull</strong> e do <strong>Rottweiler</strong> faz seu rosto inchar — e o do Poodle não? Quase nunca é alergia à raça.
-            </p>
-          </div>
-        </section>
-
-        <!-- ============================================================
-             CENA 02 — O TIPO DE PELO
-             ============================================================ -->
-        <section class="scene-ui scene-ui--02" id="ui-s2" aria-label="Cena 2: O tipo de pelo">
-          <div class="pin-badge pin-badge--left" id="s2-tag-pitbull">
+        <div class="scene-ui">
+          <button
+            type="button"
+            class="pin-badge pin-badge--left is-active"
+            id="s2-tag-pitbull"
+            data-coat="pitbull"
+            aria-label="Ver explicação sobre Pitbull e Rottweiler"
+          >
             <span class="glass-pill glass-pill--sm">Fios curtos e firmes</span>
             <span class="pin-stem" aria-hidden="true"><i class="pin-orb"></i></span>
-          </div>
+          </button>
 
-          <div class="pin-badge pin-badge--right" id="s2-tag-poodle">
+          <button
+            type="button"
+            class="pin-badge pin-badge--right"
+            id="s2-tag-poodle"
+            data-coat="poodle"
+            aria-label="Ver explicação sobre Poodle"
+          >
             <span class="pin-stem pin-stem--left" aria-hidden="true"><i class="pin-orb"></i></span>
             <span class="glass-pill glass-pill--sm">Cachos macios</span>
+          </button>
+
+          <div class="bottom-dock">
+            <div class="s2-selector" role="tablist" aria-label="Escolher tipo de cachorro">
+              <button type="button" role="tab" class="s2-pill is-active" data-coat="pitbull" aria-selected="true">Pitbull / Rottweiler</button>
+              <button type="button" role="tab" class="s2-pill" data-coat="poodle" aria-selected="false">Poodle</button>
+              <button type="button" role="tab" class="s2-pill" data-coat="viralata" aria-selected="false">Vira-lata</button>
+            </div>
+
+            <div class="glass-card glass-card--s2" id="s2-card">
+              <p class="card-copy" id="s2-copy" role="tabpanel">
+                <strong>Fios curtos e durinhos</strong> (Pitbull e Rottweiler) irritam a pele sensível do rosto e abrem caminho pra saliva.
+              </p>
+            </div>
+
+            <span class="scene-down-cue" aria-hidden="true">↓</span>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="glass-card glass-card--bottom beat-box" id="s2-card">
-            <p class="card-copy beat-slide" id="s2-b1">
-              <strong>Fios curtos e durinhos</strong> (Pitbull e Rottweiler) irritam a pele sensível do rosto e abrem caminho pra saliva.
-            </p>
-            <p class="card-copy beat-slide" id="s2-b2">
-              Os <strong>cachos macios do Poodle</strong> não arranham e ainda seguram a descamação presa no pelo, longe do seu rosto.
-            </p>
-            <p class="card-copy beat-slide" id="s2-b3">
-              E o <strong>vira-lata de pelo curto</strong>? Fios mais macios, pele menos oleosa ou carinho só com a mão bastam pra não dar crise.
-            </p>
-          </div>
+    <!-- ================================================================
+         CENA 03 / 07 — O QUE VEM NO PELO (HOTSPOTS ATIVOS IMEDIATOS)
+         ================================================================ -->
+    <section class="scene scene--03" id="scene-03" data-scene="03" aria-labelledby="title-03">
+      <div class="stage-frame">
+        <h2 class="hero-display" id="title-03">O QUE VEM<br>NO PELO</h2>
 
-          <span class="scene-down-cue" id="s2-down" aria-hidden="true">↓</span>
-        </section>
+        <div class="layer-dogs">
+          <img
+            id="dog-s3"
+            class="dog-plate"
+            src="assets/processed/pitbull-03.png"
+            alt="Close da Pitbull fêmea sorrindo no campo dourado"
+            decoding="async"
+          >
+        </div>
 
-        <!-- ============================================================
-             CENA 03 — O QUE VEM NO PELO (3 HOTSPOTS + COM CONECTORES SVG)
-             ============================================================ -->
-        <section class="scene-ui scene-ui--03" id="ui-s3" aria-label="Cena 3: O que vem no pelo">
+        <div class="scene-ui" id="ui-s3">
           <button
             type="button"
             class="hotspot hotspot--perfume"
             id="hs-perfume"
-            data-label="s3-perfume"
+            data-topic="produtos"
             aria-label="Ver explicação sobre produtos e casa"
           >
             <span class="glass-pill glass-pill--hs">Produtos e casa</span>
@@ -231,9 +229,9 @@
 
           <button
             type="button"
-            class="hotspot hotspot--saliva"
+            class="hotspot hotspot--saliva is-active"
             id="hs-saliva"
-            data-label="s3-saliva"
+            data-topic="saliva"
             aria-label="Ver explicação sobre saliva e pele"
           >
             <span class="hs-plus" aria-hidden="true">+</span>
@@ -247,7 +245,7 @@
             type="button"
             class="hotspot hotspot--polen"
             id="hs-polen"
-            data-label="s3-polen"
+            data-topic="quintal"
             aria-label="Ver explicação sobre quintal, ração e acúmulo"
           >
             <span class="hs-plus" aria-hidden="true">+</span>
@@ -257,28 +255,37 @@
             <span class="glass-pill glass-pill--hs">Quintal e acúmulo</span>
           </button>
 
-          <div class="glass-card glass-card--bottom glass-card--s3 beat-box" id="s3-card">
-            <p class="card-copy beat-slide" id="s3-b0">
-              Muitas vezes o culpado nem é a raça — é algo preso no pelo curto. <span class="tap-hint-inline">Toque nos <strong>+</strong> ou role</span>
-            </p>
-            <p class="card-copy beat-slide" id="s3-b1">
-              <strong>Saliva e pele:</strong> a alergia quase nunca é ao pelo em si — é à saliva e à pele do cão. Pitbull também tem tendência a dermatite leve ou fungos comuns de pele (como <em>Malassezia</em>), que soltam muito mais partículas.
-            </p>
-            <p class="card-copy beat-slide" id="s3-b2">
-              <strong>Produtos e casa:</strong> pode ser shampoo ou perfume de pet shop, antipulgas na nuca — ou até algum produto de limpeza que você usa na casa e que fica no pelo quando ela deita no chão.
-            </p>
-            <p class="card-copy beat-slide" id="s3-b3">
-              <strong>Quintal, ração e acúmulo:</strong> grama, pólen e poeira do quintal, resíduos da própria ração na saliva, ou simplesmente acúmulo natural no pelo se ela não toma banho com frequência.
-            </p>
+          <div class="bottom-dock">
+            <p class="s3-tap-cue">Toque nos pontos <strong>+</strong> acima pra ver cada motivo</p>
+            <div class="glass-card glass-card--s3" id="s3-card">
+              <p class="card-copy" id="s3-copy" aria-live="polite">
+                <strong>Saliva e pele:</strong> a alergia quase nunca é ao pelo em si — é à saliva e à pele do cão. Pitbull também tem tendência a dermatite leve ou fungos comuns de pele (como <em>Malassezia</em>), que soltam muito mais partículas.
+              </p>
+            </div>
+            <span class="scene-down-cue" aria-hidden="true">↓</span>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <span class="scene-down-cue" id="s3-down" aria-hidden="true">↓</span>
-        </section>
+    <!-- ================================================================
+         CENA 04 / 07 — A SENSIBILIDADE PODE AUMENTAR
+         ================================================================ -->
+    <section class="scene scene--04" id="scene-04" data-scene="04" aria-labelledby="title-04">
+      <div class="stage-frame">
+        <h2 class="hero-display hero-display--left" id="title-04">A SENSIBILIDADE<br>PODE AUMENTAR</h2>
 
-        <!-- ============================================================
-             CENA 04 — A SENSIBILIDADE PODE AUMENTAR (CURVA + SELO ÂMBAR)
-             ============================================================ -->
-        <section class="scene-ui scene-ui--04" id="ui-s4" aria-label="Cena 4: A sensibilidade pode aumentar">
+        <div class="layer-dogs">
+          <img
+            id="dog-s4"
+            class="dog-plate"
+            src="assets/processed/pitbull-04.png"
+            alt="Pitbull calma e atenta em contraluz de fim de tarde"
+            decoding="async"
+          >
+        </div>
+
+        <div class="scene-ui">
           <div class="curve-stage" id="s4-curve-wrap">
             <svg
               id="memory-svg"
@@ -324,19 +331,19 @@
               />
 
               <g id="node-c1" class="curve-node">
-                <line x1="74" y1="120" x2="74" y2="96" stroke="#FAF7F0" stroke-opacity="0.5" stroke-width="1.2" />
+                <line x1="74" y1="120" x2="74" y2="96" stroke="#FAF7F0" stroke-opacity="0.55" stroke-width="1.2" />
                 <circle cx="74" cy="120" r="14" fill="#FFE6A8" fill-opacity="0.22" stroke="#FFE6A8" stroke-opacity="0.55" stroke-width="1" />
                 <circle cx="74" cy="120" r="5" fill="#FFF7DF" />
               </g>
 
               <g id="node-c2" class="curve-node">
-                <line x1="174" y1="78" x2="174" y2="54" stroke="#FAF7F0" stroke-opacity="0.5" stroke-width="1.2" />
+                <line x1="174" y1="78" x2="174" y2="54" stroke="#FAF7F0" stroke-opacity="0.55" stroke-width="1.2" />
                 <circle cx="174" cy="78" r="15" fill="#FFD27D" fill-opacity="0.24" stroke="#FFD27D" stroke-opacity="0.6" stroke-width="1" />
                 <circle cx="174" cy="78" r="5.5" fill="#FFF7DF" />
               </g>
 
               <g id="node-c3" class="curve-node">
-                <line x1="274" y1="33" x2="274" y2="62" stroke="#FAF7F0" stroke-opacity="0.5" stroke-width="1.2" />
+                <line x1="274" y1="33" x2="274" y2="62" stroke="#FAF7F0" stroke-opacity="0.55" stroke-width="1.2" />
                 <circle cx="274" cy="33" r="17" fill="#FFB352" fill-opacity="0.28" stroke="#FFB352" stroke-opacity="0.7" stroke-width="1" />
                 <circle cx="274" cy="33" r="6" fill="#FFF7DF" />
               </g>
@@ -347,131 +354,145 @@
             <span class="glass-pill glass-pill--curve curve-label curve-label--3" id="lbl-c3">3º contato</span>
           </div>
 
-          <div class="glass-card glass-card--bottom glass-card--s4" id="s4-card">
-            <div class="beat-box beat-box--compact">
-              <p class="card-copy beat-slide" id="s4-b1">
-                A cada contato repetido, existe a chance de o corpo guardar memória e ficar ainda mais sensível com o tempo.
+          <div class="bottom-dock">
+            <div class="glass-card glass-card--s4" id="s4-card">
+              <p class="card-copy card-copy--s4">
+                A cada contato repetido, o corpo pode guardar memória e ficar mais sensível. Não quer dizer que toda crise será pior, mas investigar agora evita que fiquem mais fortes.
               </p>
-              <p class="card-copy beat-slide" id="s4-b2">
-                Não significa que toda reação será pior, mas descobrir a causa agora evita que as crises fiquem mais fortes.
-              </p>
-            </div>
 
-            <div class="amber-alert" id="s4-alert">
-              <span class="amber-badge" id="s4-alert-badge">Atenção ao inchaço no rosto</span>
-              <p class="amber-copy" id="s4-alert-text">
-                Se algum dia surgir inchaço nos lábios, olhos ou língua, rouquidão ou falta de ar, procure um médico na hora.
-              </p>
+              <div class="amber-alert-box" id="s4-alert">
+                <span class="amber-badge" id="s4-alert-badge">Atenção ao inchaço no rosto</span>
+                <p class="amber-copy" id="s4-alert-text">
+                  Se algum dia surgir inchaço nos lábios, olhos ou língua, rouquidão ou falta de ar, procure um médico na hora.
+                </p>
+              </div>
             </div>
+            <span class="scene-down-cue" aria-hidden="true">↓</span>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <span class="scene-down-cue" id="s4-down" aria-hidden="true">↓</span>
-        </section>
+    <!-- ================================================================
+         CENA 05 / 07 — TESTES QUE VOCÊ PODE FAZER (SWIPE HORIZONTAL NATIVO)
+         ================================================================ -->
+    <section class="scene scene--05" id="scene-05" data-scene="05" aria-labelledby="title-05">
+      <div class="stage-frame">
+        <h2 class="hero-display hero-display--s5" id="title-05">TESTES QUE VOCÊ<br>PODE FAZER</h2>
 
-        <!-- ============================================================
-             CENA 05 — TESTES QUE VOCÊ PODE FAZER (6 CARDS CENTRALIZADOS)
-             ============================================================ -->
-        <section class="scene-ui scene-ui--05" id="ui-s5" aria-label="Cena 5: Testes que você pode fazer">
-          <div class="s5-rule-wrap" id="s5-rule-wrap">
+        <div class="scene-ui">
+          <div class="s5-rule-wrap">
             <span class="glass-pill glass-pill--rule">Nunca teste no rosto · só no antebraço · 1 por vez</span>
           </div>
 
-          <div class="s5-viewport" id="s5-viewport">
-            <div class="s5-track" id="s5-track">
-              <article class="test-card is-active" data-index="0">
-                <span class="test-card__num tabular">01</span>
-                <h3 class="test-card__title">Banho e shampoo</h3>
-                <p class="test-card__body">
-                  Se ela toma banho com frequência, tente trocar o shampoo e peça sem perfume no pet shop. Se ela quase não toma banho, um banho neutro ajuda a testar se o problema é o acúmulo no pelo.
-                </p>
-              </article>
+          <div class="s5-scroller" id="s5-scroller" tabindex="0" aria-label="Carrossel de testes em casa — arraste para o lado">
+            <article class="test-card is-active" data-index="0">
+              <span class="test-card__num tabular">01</span>
+              <h3 class="test-card__title">Banho e shampoo</h3>
+              <p class="test-card__body">
+                Se ela toma banho com frequência, tente trocar o shampoo e peça sem perfume no pet shop. Se ela quase não toma banho, um banho neutro ajuda a testar se o problema é o acúmulo no pelo.
+              </p>
+            </article>
 
-              <article class="test-card" data-index="1">
-                <span class="test-card__num tabular">02</span>
-                <h3 class="test-card__title">Produtos da casa e ração</h3>
-                <p class="test-card__body">
-                  Repare se algum produto de limpeza usado no chão/sofá (onde ela deita) ou a própria ração podem estar disparando a reação.
-                </p>
-              </article>
+            <article class="test-card" data-index="1">
+              <span class="test-card__num tabular">02</span>
+              <h3 class="test-card__title">Produtos da casa e ração</h3>
+              <p class="test-card__body">
+                Repare se algum produto de limpeza usado no chão/sofá (onde ela deita) ou a própria ração podem estar disparando a reação.
+              </p>
+            </article>
 
-              <article class="test-card" data-index="2">
-                <span class="test-card__num tabular">03</span>
-                <h3 class="test-card__title">Pano úmido antes do carinho</h3>
-                <p class="test-card__body">
-                  Passe um pano limpo só com água no pelo dela antes de abraçar. Se aliviar, reduz a carga de poeira, pólen ou coisas do quintal.
-                </p>
-              </article>
+            <article class="test-card" data-index="2">
+              <span class="test-card__num tabular">03</span>
+              <h3 class="test-card__title">Pano úmido antes do carinho</h3>
+              <p class="test-card__body">
+                Passe um pano limpo só com água no pelo dela antes de abraçar. Se aliviar, reduz a carga de poeira, pólen ou coisas do quintal.
+              </p>
+            </article>
 
-              <article class="test-card" data-index="3">
-                <span class="test-card__num tabular">04</span>
-                <h3 class="test-card__title">Só a saliva vs. pelo junto</h3>
-                <p class="test-card__body">
-                  Observe no antebraço: só a saliva dela já dá alergia, ou só acontece quando o pelo curto encosta junto?
-                </p>
-              </article>
+            <article class="test-card" data-index="3">
+              <span class="test-card__num tabular">04</span>
+              <h3 class="test-card__title">Só a saliva vs. pelo junto</h3>
+              <p class="test-card__body">
+                Observe no antebraço: só a saliva dela já dá alergia, ou só acontece quando o pelo curto encosta junto?
+              </p>
+            </article>
 
-              <article class="test-card" data-index="4">
-                <span class="test-card__num tabular">05</span>
-                <h3 class="test-card__title">Contato com outro Pitbull</h3>
-                <p class="test-card__body">
-                  Se surgir a chance, faça um carinho rápido com a mão ou antebraço em outro Pitbull — ajuda a ver se tem algo a ver com a raça (o que é bem menos provável).
-                </p>
-              </article>
+            <article class="test-card" data-index="4">
+              <span class="test-card__num tabular">05</span>
+              <h3 class="test-card__title">Contato com outro Pitbull</h3>
+              <p class="test-card__body">
+                Se surgir a chance, faça um carinho rápido com a mão ou antebraço em outro Pitbull — ajuda a ver se tem algo a ver com a raça (o que é bem menos provável).
+              </p>
+            </article>
 
-              <article class="test-card" data-index="5">
-                <span class="test-card__num tabular">06</span>
-                <h3 class="test-card__title">Olhar a pele dela de perto</h3>
-                <p class="test-card__body">
-                  Abra o pelo no dorso e perto da cauda pra ver se há caspinha, oleosidade, vermelhidão ou cheiro mais forte (sinais de dermatite ou fungo).
-                </p>
-              </article>
+            <article class="test-card" data-index="5">
+              <span class="test-card__num tabular">06</span>
+              <h3 class="test-card__title">Olhar a pele dela de perto</h3>
+              <p class="test-card__body">
+                Abra o pelo no dorso e perto da cauda pra ver se há caspinha, oleosidade, vermelhidão ou cheiro mais forte (sinais de dermatite ou fungo).
+              </p>
+            </article>
+          </div>
+
+          <div class="s5-footer">
+            <div class="s5-controls">
+              <button type="button" class="s5-arrow" id="s5-prev" aria-label="Teste anterior" disabled>‹</button>
+              <div class="s5-dots" id="s5-dots" aria-label="Selecionar teste">
+                <button type="button" class="s5-dot is-active" data-slide="0" aria-label="Ir para o teste 1"></button>
+                <button type="button" class="s5-dot" data-slide="1" aria-label="Ir para o teste 2"></button>
+                <button type="button" class="s5-dot" data-slide="2" aria-label="Ir para o teste 3"></button>
+                <button type="button" class="s5-dot" data-slide="3" aria-label="Ir para o teste 4"></button>
+                <button type="button" class="s5-dot" data-slide="4" aria-label="Ir para o teste 5"></button>
+                <button type="button" class="s5-dot" data-slide="5" aria-label="Ir para o teste 6"></button>
+              </div>
+              <button type="button" class="s5-arrow" id="s5-next" aria-label="Próximo teste">›</button>
             </div>
+            <p class="s5-swipe-hint">Arraste pro lado →</p>
+            <span class="scene-down-cue" aria-hidden="true">↓</span>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="s5-dots" id="s5-dots" aria-label="Selecionar teste">
-            <button type="button" class="s5-dot is-active" data-slide="0" aria-label="Ir para o teste 1"></button>
-            <button type="button" class="s5-dot" data-slide="1" aria-label="Ir para o teste 2"></button>
-            <button type="button" class="s5-dot" data-slide="2" aria-label="Ir para o teste 3"></button>
-            <button type="button" class="s5-dot" data-slide="3" aria-label="Ir para o teste 4"></button>
-            <button type="button" class="s5-dot" data-slide="4" aria-label="Ir para o teste 5"></button>
-            <button type="button" class="s5-dot" data-slide="5" aria-label="Ir para o teste 6"></button>
-          </div>
+    <!-- ================================================================
+         CENA 06 / 07 — EM RESUMO (2 ABAS INSTANTÂNEAS)
+         ================================================================ -->
+    <section class="scene scene--06" id="scene-06" data-scene="06" aria-labelledby="title-06">
+      <div class="stage-frame">
+        <h2 class="hero-display hero-display--s6" id="title-06">EM RESUMO</h2>
 
-          <span class="scene-down-cue" id="s5-down" aria-hidden="true">↓</span>
-        </section>
-
-        <!-- ============================================================
-             CENA 06 — EM RESUMO (CONSOLIDADO EM 2 ABAS INTERATIVAS)
-             ============================================================ -->
-        <section class="scene-ui scene-ui--06" id="ui-s6" aria-label="Cena 6: Em resumo">
-          <div class="summary-tabs" id="s6-tabs" role="tablist" aria-label="Alternar resumo">
+        <div class="scene-ui">
+          <div class="summary-tabs" id="summary-tabs" role="tablist" aria-label="Abas do resumo">
             <button
               type="button"
+              role="tab"
               class="summary-tab is-active"
               id="sum-tab-1"
-              data-label="s6-causes"
-              role="tab"
+              data-tab="causes"
               aria-selected="true"
+              aria-controls="sum-panel-1"
             >
               O que pode causar
             </button>
             <button
               type="button"
+              role="tab"
               class="summary-tab"
               id="sum-tab-2"
-              data-label="s6-actions"
-              role="tab"
+              data-tab="actions"
               aria-selected="false"
+              aria-controls="sum-panel-2"
             >
-              Como descobrir e aliviar
+              Descobrir e aliviar
             </button>
           </div>
 
-          <div class="glass-card summary-card beat-box" id="s6-summary-card">
-            <div class="summary-panel beat-slide" id="sum-panel-1" role="tabpanel" aria-labelledby="sum-tab-1">
-              <h3 class="summary-panel__title">O que pode estar causando</h3>
+          <div class="glass-card summary-card" id="s6-summary-card">
+            <div class="summary-panel is-active" id="sum-panel-1" role="tabpanel" aria-labelledby="sum-tab-1">
+              <h3 class="summary-heading">O que pode estar causando</h3>
               <ul class="summary-list">
-                <li>Pelo curto e mais grosso causando irritação na pele sensível do rosto;</li>
+                <li>Pelo curto e mais grosso causando microirritação na pele sensível do rosto;</li>
                 <li>Produtos de limpeza da casa ou cosméticos/antipulgas no pelo;</li>
                 <li>Fungo (como <em>Malassezia</em>), dermatite leve ou oleosidade na pele dela;</li>
                 <li>Coisas do quintal (grama, pólen, poeira) ou resíduos da ração;</li>
@@ -480,11 +501,11 @@
               </ul>
             </div>
 
-            <div class="summary-panel beat-slide" id="sum-panel-2" role="tabpanel" aria-labelledby="sum-tab-2">
-              <h3 class="summary-panel__title">O que fazer pra descobrir e aliviar</h3>
+            <div class="summary-panel" id="sum-panel-2" role="tabpanel" aria-labelledby="sum-tab-2" hidden>
+              <h3 class="summary-heading">O que fazer pra descobrir e aliviar</h3>
               <ul class="summary-list summary-list--actions">
                 <li>
-                  <strong>Pra descobrir (1 por vez, nunca no rosto):</strong> testar outro Pitbull, banho neutro ou troca de shampoo, revisar produtos de limpeza/ração, pano úmido antes, saliva vs. pelo e checar a pele dela;
+                  <strong>Testar 1 coisa por vez (nunca no rosto):</strong> outro Pitbull, banho neutro ou troca de shampoo, revisar produtos de limpeza e ração, pano úmido antes, saliva vs. pelo e checar a pele dela.
                 </li>
                 <li>
                   <strong>No dia a dia:</strong> lavar com água fria logo após abraçar, usar camiseta ou manta como barreira no sofá e manter o travesseiro livre.
@@ -493,33 +514,51 @@
             </div>
           </div>
 
-          <span class="scene-down-cue" id="s6-down" aria-hidden="true">↓</span>
-        </section>
+          <div class="bottom-dock bottom-dock--cue-only">
+            <span class="scene-down-cue" aria-hidden="true">↓</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <!-- ============================================================
-             CENA 07 — SEM PERDER O CARINHO + FECHAMENTO PESSOAL
-             ============================================================ -->
-        <section class="scene-ui scene-ui--07" id="ui-s7" aria-label="Cena 7: Sem perder o carinho">
-          <div class="s7-pills-row s7-pills-row--top">
-            <span class="glass-pill glass-pill--care care-pill care-pill--4">Escovar lá fora</span>
-            <span class="glass-pill glass-pill--care care-pill care-pill--5">Cuidar dos dois</span>
+    <!-- ================================================================
+         CENA 07 / 07 — SEM PERDER O CARINHO + FECHAMENTO PESSOAL
+         ================================================================ -->
+    <section class="scene scene--07" id="scene-07" data-scene="07" aria-labelledby="title-07">
+      <div class="stage-frame">
+        <h2 class="hero-display hero-display--s7" id="title-07">SEM PERDER<br>O CARINHO</h2>
+
+        <div class="layer-dogs">
+          <img
+            id="dog-s7"
+            class="dog-plate"
+            src="assets/processed/pitbull-01.png"
+            alt="Pitbull fêmea sorrindo no campo de girassóis"
+            decoding="async"
+          >
+        </div>
+
+        <div class="layer-fg-flowers" aria-hidden="true">
+          <img class="fg-curtain fg-curtain--left" src="assets/processed/fg-sunflowers-left.png" alt="" decoding="async">
+          <img class="fg-curtain fg-curtain--right" src="assets/processed/fg-sunflowers-right.png" alt="" decoding="async">
+        </div>
+
+        <div class="scene-ui">
+          <div class="s7-pills-wrap">
+            <div class="s7-pills-row">
+              <span class="glass-pill glass-pill--care">Escovar lá fora</span>
+              <span class="glass-pill glass-pill--care">Cuidar dos dois</span>
+            </div>
+            <div class="s7-pills-row">
+              <span class="glass-pill glass-pill--care">Água fria depois</span>
+              <span class="glass-pill glass-pill--care">Manta no sofá</span>
+              <span class="glass-pill glass-pill--care">Travesseiro livre</span>
+            </div>
           </div>
 
-          <div class="s7-pills-row s7-pills-row--main">
-            <span class="glass-pill glass-pill--care care-pill care-pill--1">Água fria depois</span>
-            <span class="glass-pill glass-pill--care care-pill care-pill--2">Manta no sofá</span>
-            <span class="glass-pill glass-pill--care care-pill care-pill--3">Travesseiro livre</span>
-          </div>
-
-          <div class="s7-bottom" id="s7-bottom">
-            <div class="glass-card glass-card--s7 beat-box" id="s7-card">
-              <p class="card-copy beat-slide" id="s7-b1">
-                Lave o rosto com água fria logo após abraçar, use uma manta ou camiseta no sofá e deixe o travesseiro livre pra sua pele descansar 8&nbsp;horas.
-              </p>
-              <p class="card-copy beat-slide" id="s7-b2">
-                Escovar com luva fora de casa reduz a descamação solta. Se a pele dela estiver oleosa, um veterinário resolve — e um alergologista pode ajudar se continuar.
-              </p>
-              <p class="card-copy card-copy--closing beat-slide" id="s7-b3">
+          <div class="bottom-dock bottom-dock--s7">
+            <div class="glass-card glass-card--s7">
+              <p class="card-copy card-copy--closing">
                 Depois me conta o que você reparou — a gente cruza essas pistas e descobre junto.
               </p>
             </div>
@@ -528,13 +567,10 @@
               Voltar ao começo ↑
             </button>
           </div>
-        </section>
-
+        </div>
       </div>
-    </div>
-  </main>
+    </section>
 
-  <!-- TRILHO VIRTUAL DE SCROLL (1440svh) QUE DIRIGE A TIMELINE MESTRE -->
-  <div id="scroll-track" aria-hidden="true"></div>
+  </main>
 </body>
 </html>

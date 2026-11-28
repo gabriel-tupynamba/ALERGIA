@@ -1,10 +1,10 @@
 :root {
   --cream: #FAF7F0;
-  --cream-soft: rgba(250, 247, 240, 0.9);
+  --cream-soft: rgba(250, 247, 240, 0.92);
   --gold-accent: #ECC054;
   --gold-bright: #FFD77A;
-  --amber-border: rgba(255, 190, 92, 0.65);
-  --amber-bg: rgba(168, 72, 16, 0.42);
+  --amber-border: rgba(255, 202, 112, 0.82);
+  --amber-bg: rgba(132, 52, 10, 0.78);
   --glass-bg: rgba(28, 19, 10, 0.46);
   --glass-border: rgba(255, 240, 210, 0.30);
   --glass-highlight: inset 0 1px 0 rgba(255, 250, 232, 0.22);
@@ -42,7 +42,7 @@ body {
 }
 
 /* ==========================================================================
-   PROPORÇÕES DO PALCO E BARRA DE PROGRESSO
+   BARRA DE PROGRESSO E HUD FIXO
    ========================================================================== */
 .cinema-progress {
   position: fixed;
@@ -66,7 +66,7 @@ body {
 
 .scene-hud {
   position: fixed;
-  top: max(18px, env(safe-area-inset-top));
+  top: max(16px, env(safe-area-inset-top));
   left: 0;
   right: 0;
   z-index: 80;
@@ -81,7 +81,7 @@ body {
   gap: 10px;
   padding: 7px 17px;
   border-radius: 999px;
-  background: rgba(68, 52, 28, 0.28);
+  background: rgba(68, 52, 28, 0.30);
   backdrop-filter: blur(16px) saturate(135%);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
   border: 1px solid rgba(255, 250, 238, 0.48);
@@ -122,30 +122,18 @@ body {
 }
 
 /* ==========================================================================
-   PALCO FIXO E 4+1 CAMADAS INDEPENDENTES
+   CENÁRIO FIXO CONTÍNUO (100lvh IMUNE À BARRA DE ENDEREÇO)
    ========================================================================== */
-#cinema-stage {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100svh;
-  overflow: hidden;
-  z-index: 10;
-}
-
-#scroll-track {
-  position: relative;
-  width: 100%;
-  height: 1440svh;
-  pointer-events: none;
-}
-
-/* Camada 1: Cenário Vivo Full-Bleed alinhado pelo topo (céu dourado radiante) */
 .layer-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
+  min-height: 100vh;
+  z-index: 0;
   overflow: hidden;
+  pointer-events: none;
   background-color: #2A1B0A;
 }
 
@@ -156,8 +144,7 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transform-origin: center top;
-  will-change: transform, opacity;
+  will-change: opacity, transform;
   user-select: none;
   pointer-events: none;
 }
@@ -184,18 +171,17 @@ body {
   background: linear-gradient(
     180deg,
     rgba(20, 12, 4, 0) 0%,
-    rgba(20, 12, 4, 0) 66%,
-    rgba(16, 9, 2, 0.44) 100%
+    rgba(20, 12, 4, 0) 64%,
+    rgba(16, 9, 2, 0.46) 100%
   );
   pointer-events: none;
 }
 
-/* Partículas douradas sutis para a Cena 03 */
 .golden-particles {
   position: absolute;
   inset: 0;
   opacity: 0;
-  will-change: opacity, transform;
+  will-change: opacity;
   pointer-events: none;
 }
 
@@ -230,13 +216,28 @@ body {
   }
 }
 
-/* Moldura interna com container-type: inline-size para cqi exato */
+/* ==========================================================================
+   FLUXO VERTICAL NATURAL: 7 SEÇÕES DE 100svh (ZERO pin: true)
+   ========================================================================== */
+#story-flow {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  overflow: clip;
+}
+
 .stage-frame {
   position: relative;
   width: 100%;
   height: 100%;
   margin: 0 auto;
-  z-index: 20;
   container-type: inline-size;
 }
 
@@ -249,19 +250,13 @@ body {
 /* ==========================================================================
    CAMADA 2: TIPOGRAFIA MONUMENTAL ATRÁS DAS ORELHAS (z-index 20)
    ========================================================================== */
-.layer-titles {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  pointer-events: none;
-}
-
 .hero-display {
   position: absolute;
   left: 2%;
   right: 2%;
-  top: 21svh;
+  top: 20svh;
   margin: 0;
+  z-index: 20;
   font-family: var(--font-display);
   font-weight: 400;
   font-style: normal;
@@ -274,12 +269,11 @@ body {
   letter-spacing: -0.025em;
   text-shadow: 0 5px 28px rgba(24, 12, 2, 0.42);
   will-change: transform, opacity;
-  opacity: 0;
+  pointer-events: none;
 }
 
 #title-01 {
-  opacity: 1;
-  top: 21svh;
+  top: 20.5svh;
   font-size: 22.2cqi;
 }
 
@@ -294,34 +288,34 @@ body {
 }
 
 .hero-display--left {
-  top: 21.5svh;
+  top: 20svh;
   left: 5%;
   right: auto;
-  width: 62%;
+  width: 60%;
   text-align: left;
-  font-size: 9.6cqi;
-  line-height: 0.94;
+  font-size: 10.6cqi;
+  line-height: 0.92;
 }
 
 .hero-display--s5 {
-  top: 15.5svh;
-  font-size: 15.4cqi;
+  top: 14.5svh;
+  font-size: 15.2cqi;
   line-height: 0.9;
 }
 
 .hero-display--s6 {
   top: 12svh;
-  font-size: 20.5cqi;
+  font-size: 21cqi;
   line-height: 0.9;
 }
 
 .hero-display--s7 {
-  top: 21svh;
+  top: 20.5svh;
   font-size: 19cqi;
 }
 
 /* ==========================================================================
-   CAMADA 3: 5 RECORTES FULL-FRAME + SPLIT CENA 02 (z-index 30)
+   CAMADA 3: RECORTES ILUMINADOS + SPLIT CENA 02 (z-index 30)
    ========================================================================== */
 .layer-dogs {
   position: absolute;
@@ -370,6 +364,7 @@ body {
   right: auto;
   width: 200%;
   max-width: none;
+  transform: translate3d(-23%, 9%, 0) scale(1.04);
 }
 
 .dog-plate--half-right {
@@ -377,6 +372,7 @@ body {
   right: 0;
   width: 200%;
   max-width: none;
+  transform: translate3d(22%, 9%, 0) scale(1.04);
 }
 
 .s2-divider {
@@ -385,7 +381,7 @@ body {
   top: 35svh;
   bottom: 10svh;
   width: 2px;
-  transform: translateX(-50%) scaleY(0);
+  transform: translateX(-50%);
   transform-origin: center top;
   background: linear-gradient(
     180deg,
@@ -395,20 +391,15 @@ body {
     rgba(255, 232, 165, 0) 100%
   );
   box-shadow: 0 0 14px rgba(255, 224, 145, 0.78);
-  opacity: 0;
   will-change: transform, opacity;
 }
 
 /* ==========================================================================
-   CAMADA 4: GIRASSÓIS DESFOCADOS COMO CORTINA FRONTAL (z-index 40)
+   CAMADA 4: GIRASSÓIS DESFOCADOS EM PRIMEIRO PLANO (z-index 40)
    ========================================================================== */
 .layer-fg-flowers {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
+  inset: 0;
   z-index: 40;
   pointer-events: none;
   overflow: visible;
@@ -420,55 +411,67 @@ body {
   width: 52%;
   height: 100svh;
   object-fit: contain;
+  opacity: 0.45;
   will-change: transform, opacity;
   user-select: none;
 }
 
 .fg-curtain--left {
-  left: -4%;
+  left: -10%;
   object-position: left bottom;
 }
 
 .fg-curtain--right {
-  right: -4%;
+  right: -10%;
   object-position: right bottom;
 }
 
 /* ==========================================================================
-   CAMADA 5: VIDRO FOSCO LEVE E CONTROLES INTERATIVOS (z-index 50)
+   CAMADA 5: INTERFACE EM VIDRO FOSCO E DOCK INFERIOR (z-index 50)
    ========================================================================== */
-.layer-ui {
+.scene-ui {
   position: absolute;
   inset: 0;
   z-index: 50;
   pointer-events: none;
 }
 
-.scene-ui {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.scene-ui.is-interactive button,
-.scene-ui.is-interactive a {
+.scene-ui button,
+.scene-ui a,
+.s5-scroller {
   pointer-events: auto;
 }
 
-.scroll-cue {
+.bottom-dock {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px));
+  left: 18px;
+  right: 18px;
+  bottom: max(12px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.bottom-dock button,
+.bottom-dock .glass-card {
+  pointer-events: auto;
+}
+
+.bottom-dock--s7 {
+  gap: 10px;
+}
+
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   color: var(--cream);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 500;
-  text-shadow: 0 2px 12px rgba(14, 7, 1, 0.8);
-  will-change: transform, opacity;
+  text-shadow: 0 2px 12px rgba(14, 7, 1, 0.85);
 }
 
 .scroll-cue__chevron {
@@ -477,45 +480,33 @@ body {
 
 @keyframes cueBob {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
+  50% { transform: translateY(4px); }
 }
 
 .scene-down-cue {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: max(12px, calc(env(safe-area-inset-bottom) + 8px));
+  display: block;
   text-align: center;
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1;
   color: rgba(250, 247, 240, 0.86);
   text-shadow: 0 2px 10px rgba(14, 7, 1, 0.72);
-  opacity: 0;
-  will-change: opacity;
 }
 
 .glass-card {
+  width: 100%;
   border-radius: 20px;
-  padding: 13px 18px;
+  padding: 13px 16px;
   background: var(--glass-bg);
   backdrop-filter: blur(18px) saturate(130%);
   -webkit-backdrop-filter: blur(18px) saturate(130%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow), var(--glass-highlight);
   color: var(--cream);
+  text-align: center;
   will-change: transform, opacity;
 }
 
-.glass-card--bottom {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: max(42px, calc(env(safe-area-inset-bottom) + 32px));
-  text-align: center;
-  opacity: 0;
-}
-
-.glass-card--s3 {
+.glass-card--s1 {
   padding: 12px 16px;
 }
 
@@ -525,7 +516,7 @@ body {
 }
 
 .glass-card--s4 {
-  padding: 13px 16px;
+  padding: 12px 14px;
 }
 
 .glass-pill {
@@ -533,10 +524,10 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: rgba(46, 32, 14, 0.42);
+  background: rgba(46, 32, 14, 0.44);
   backdrop-filter: blur(14px) saturate(130%);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
-  border: 1px solid rgba(255, 242, 214, 0.36);
+  border: 1px solid rgba(255, 242, 214, 0.38);
   box-shadow: 0 6px 20px rgba(14, 7, 1, 0.28), var(--glass-highlight);
   color: var(--cream);
   font-family: var(--font-body);
@@ -547,8 +538,8 @@ body {
 }
 
 .eyebrow-warm {
-  margin: 0 0 4px;
-  font-size: 0.7rem;
+  margin: 0 0 3px;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -557,8 +548,8 @@ body {
 
 .card-copy {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.42;
+  font-size: 0.89rem;
+  line-height: 1.4;
   color: var(--cream);
 }
 
@@ -567,60 +558,52 @@ body {
   font-weight: 600;
 }
 
-.tap-hint-inline {
-  display: inline-block;
-  margin-left: 4px;
-  font-size: 0.8rem;
-  color: var(--gold-bright);
-}
-
-.beat-box {
-  display: grid;
-  align-items: center;
-}
-
-.beat-box > .beat-slide {
-  grid-area: 1 / 1;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.beat-box--compact {
-  margin-bottom: 9px;
-}
-
 /* ==========================================================================
-   CENA 02 — PINS DE TIPO DE PELO
+   CENA 02 — PINS DE TIPO DE PELO + PÍLULAS TOCÁVEIS
    ========================================================================== */
 .pin-badge {
   position: absolute;
   display: inline-flex;
   align-items: center;
   gap: 0;
-  opacity: 0;
-  will-change: transform, opacity;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+}
+
+.pin-badge.is-active {
+  opacity: 1;
+}
+
+.pin-badge.is-active .glass-pill--sm {
+  border-color: var(--gold-bright);
+  background: rgba(132, 72, 14, 0.56);
 }
 
 .pin-badge--left {
-  left: 14px;
-  top: 63svh;
+  left: 12px;
+  top: 56svh;
 }
 
 .pin-badge--right {
-  right: 14px;
-  top: 69svh;
+  right: 12px;
+  top: 62svh;
 }
 
 .glass-pill--sm {
-  padding: 6px 12px;
-  font-size: 0.79rem;
+  padding: 6px 11px;
+  font-size: 0.77rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .pin-stem {
   position: relative;
-  width: 22px;
+  width: 20px;
   height: 1.5px;
-  background: rgba(255, 245, 218, 0.78);
+  background: rgba(255, 245, 218, 0.82);
 }
 
 .pin-orb {
@@ -639,6 +622,37 @@ body {
   left: -4px;
 }
 
+.s2-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.s2-pill {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(34, 24, 12, 0.52);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 242, 214, 0.34);
+  color: rgba(250, 247, 240, 0.88);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.s2-pill.is-active,
+.s2-pill:hover {
+  background: rgba(168, 96, 20, 0.68);
+  border-color: var(--gold-bright);
+  color: #FFF9EB;
+}
+
 /* ==========================================================================
    CENA 03 — HOTSPOTS + COM CONECTORES SVG ANGULADOS
    ========================================================================== */
@@ -649,15 +663,13 @@ body {
   border: none;
   padding: 0;
   cursor: pointer;
-  color: rgba(255, 248, 230, 0.8);
-  opacity: 0;
-  will-change: transform, opacity;
+  color: rgba(255, 248, 230, 0.82);
 }
 
 .hotspot--perfume {
   left: 10px;
-  top: 57svh;
-  width: 170px;
+  top: 53.5svh;
+  width: 168px;
   height: 74px;
 }
 
@@ -681,7 +693,7 @@ body {
 
 .hotspot--saliva {
   right: 12px;
-  top: 52.5svh;
+  top: 50svh;
   width: 168px;
   height: 44px;
 }
@@ -706,8 +718,8 @@ body {
 
 .hotspot--polen {
   right: 12px;
-  top: 62.5svh;
-  width: 158px;
+  top: 59svh;
+  width: 162px;
   height: 74px;
 }
 
@@ -738,7 +750,7 @@ body {
 .hotspot.is-active .glass-pill--hs,
 .hotspot:hover .glass-pill--hs,
 .hotspot:focus-visible .glass-pill--hs {
-  background: rgba(168, 92, 16, 0.56);
+  background: rgba(168, 92, 16, 0.64);
   border-color: var(--gold-bright);
 }
 
@@ -749,10 +761,10 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 244, 218, 0.22);
+  background: rgba(255, 244, 218, 0.24);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1.4px solid rgba(255, 250, 236, 0.86);
+  border: 1.4px solid rgba(255, 250, 236, 0.88);
   box-shadow: 0 0 16px rgba(255, 228, 160, 0.55);
   color: #FFFFFF;
   font-size: 1.05rem;
@@ -768,13 +780,24 @@ body {
 }
 
 .hotspot.is-active .hs-plus {
-  background: rgba(232, 186, 76, 0.92);
+  background: rgba(236, 192, 84, 0.94);
   color: #241404;
   box-shadow: 0 0 22px rgba(255, 215, 122, 0.95);
 }
 
+.s3-tap-cue {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 10px rgba(14, 7, 1, 0.85);
+}
+
 .hotspot:focus-visible,
+.pin-badge:focus-visible,
+.s2-pill:focus-visible,
 .s5-dot:focus-visible,
+.s5-arrow:focus-visible,
 .summary-tab:focus-visible,
 .glass-pill--cta:focus-visible {
   outline: 2px solid var(--gold-bright);
@@ -782,16 +805,15 @@ body {
 }
 
 /* ==========================================================================
-   CENA 04 — CURVA DA MEMÓRIA E SELO ÂMBAR
+   CENA 04 — CURVA DA MEMÓRIA E AVISO ÂMBAR DE ALTO CONTRASTE
    ========================================================================== */
 .curve-stage {
   position: absolute;
   left: 16px;
   right: 16px;
-  top: 43.5svh;
-  height: 23.5svh;
-  opacity: 0;
-  will-change: transform, opacity;
+  top: 40svh;
+  height: 22.5svh;
+  pointer-events: none;
 }
 
 .memory-svg {
@@ -801,112 +823,123 @@ body {
   display: block;
 }
 
-.curve-node {
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
 .glass-pill--curve {
   position: absolute;
   padding: 5px 12px;
-  font-size: 0.78rem;
-  opacity: 0;
-  will-change: transform, opacity;
+  font-size: 0.77rem;
 }
 
 .curve-label--1 { left: 9%; top: 41%; }
 .curve-label--2 { left: 38%; top: 15%; }
 .curve-label--3 { left: 66%; top: 40%; }
 
-.amber-alert {
+.card-copy--s4 {
+  font-size: 0.84rem;
+  line-height: 1.38;
+  margin-bottom: 10px;
+}
+
+.amber-alert-box {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  opacity: 0;
-  will-change: transform, opacity;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  box-shadow: 0 6px 20px rgba(32, 12, 2, 0.36);
 }
 
 .amber-badge {
   display: inline-flex;
   align-items: center;
-  padding: 6px 15px;
+  padding: 5px 14px;
   border-radius: 999px;
-  background: var(--amber-bg);
-  border: 1px solid var(--amber-border);
-  box-shadow: 0 0 18px rgba(255, 168, 72, 0.28);
-  color: #FFE9C4;
-  font-size: 0.82rem;
-  font-weight: 600;
+  background: rgba(196, 86, 18, 0.92);
+  border: 1px solid rgba(255, 224, 158, 0.75);
+  color: #FFF8EC;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .amber-copy {
   margin: 0;
-  font-size: 0.79rem;
-  line-height: 1.36;
-  color: rgba(255, 240, 214, 0.94);
+  font-size: 0.81rem;
+  font-weight: 500;
+  line-height: 1.38;
+  color: #FFF1DE;
 }
 
 /* ==========================================================================
-   CENA 05 — TESTES QUE VOCÊ PODE FAZER (1 PÍLULA + 6 CARDS CENTRALIZADOS)
+   CENA 05 — SWIPE HORIZONTAL NATIVO (scroll-snap-type: x mandatory)
    ========================================================================== */
 .s5-rule-wrap {
   position: absolute;
   left: 12px;
   right: 12px;
-  top: 32.5svh;
+  top: 31.5svh;
   display: flex;
   justify-content: center;
-  opacity: 0;
-  will-change: transform, opacity;
 }
 
 .glass-pill--rule {
   padding: 7px 14px;
   font-size: clamp(0.68rem, 3cqi, 0.78rem);
   letter-spacing: -0.01em;
-  background: rgba(46, 32, 14, 0.42);
-  border-color: rgba(255, 242, 214, 0.42);
+  background: rgba(46, 32, 14, 0.46);
+  border-color: rgba(255, 242, 214, 0.44);
 }
 
-.s5-viewport {
+.s5-scroller {
   position: absolute;
   left: 0;
   right: 0;
-  top: 40.5svh;
-  overflow: hidden;
-  padding: 6px 0;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.s5-track {
+  top: 39.5svh;
   display: flex;
   align-items: stretch;
   gap: 14px;
-  padding-left: 0;
-  will-change: transform;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-inline: calc((100% - min(82cqi, 330px)) / 2);
+  padding-block: 6px;
+  touch-action: pan-x pan-y;
+}
+
+.s5-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Garante centralização perfeita no último card em qualquer browser touch */
+.s5-scroller::after {
+  content: "";
+  flex: 0 0 calc((100% - min(82cqi, 330px)) / 2 - 14px);
 }
 
 .test-card {
   flex: 0 0 min(82cqi, 330px);
-  min-height: 228px;
+  min-height: 230px;
   padding: 20px 22px 22px;
   border-radius: 22px;
-  background: rgba(32, 22, 12, 0.42);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  background: rgba(32, 22, 12, 0.44);
   backdrop-filter: blur(22px) saturate(135%);
   -webkit-backdrop-filter: blur(22px) saturate(135%);
-  border: 1px solid rgba(255, 242, 212, 0.3);
+  border: 1px solid rgba(255, 242, 212, 0.30);
   box-shadow: 0 14px 36px rgba(14, 7, 1, 0.28), inset 0 1px 0 rgba(255, 250, 232, 0.24);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
 .test-card.is-active {
-  background: rgba(28, 19, 10, 0.52);
-  border-color: rgba(255, 232, 170, 0.56);
+  background: rgba(28, 19, 10, 0.56);
+  border-color: rgba(255, 232, 170, 0.62);
 }
 
 .test-card__num {
@@ -922,7 +955,7 @@ body {
   font-family: var(--font-display);
   font-size: 1.82rem;
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.04;
   color: var(--cream);
 }
 
@@ -933,16 +966,53 @@ body {
   color: var(--cream-soft);
 }
 
-.s5-dots {
+.s5-footer {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: max(54px, calc(env(safe-area-inset-bottom) + 38px));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.s5-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.s5-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(34, 24, 12, 0.48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 242, 214, 0.34);
+  color: var(--cream);
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.s5-arrow:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.s5-dots {
   display: flex;
   justify-content: center;
   gap: 10px;
-  opacity: 0;
-  will-change: opacity;
 }
 
 .s5-dot {
@@ -960,67 +1030,75 @@ body {
 .s5-dot::after {
   content: "";
   position: absolute;
-  inset: -14px;
+  inset: -12px;
 }
 
 .s5-dot.is-active {
   background: var(--gold-accent);
-  transform: scale(1.25);
-  box-shadow: 0 0 10px rgba(232, 186, 76, 0.8);
+  transform: scale(1.28);
+  box-shadow: 0 0 10px rgba(236, 192, 84, 0.85);
+}
+
+.s5-swipe-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 244, 214, 0.88);
+  text-shadow: 0 2px 8px rgba(14, 7, 1, 0.8);
 }
 
 /* ==========================================================================
-   CENA 06 — EM RESUMO (2 ABAS INTERATIVAS E ESCANEÁVEIS)
+   CENA 06 — EM RESUMO (2 ABAS INSTANTÂNEAS)
    ========================================================================== */
 .summary-tabs {
   position: absolute;
   left: 16px;
   right: 16px;
-  top: 22.5svh;
+  top: 23.5svh;
   display: flex;
   justify-content: center;
   gap: 8px;
-  opacity: 0;
-  will-change: transform, opacity;
 }
 
 .summary-tab {
+  flex: 1;
+  max-width: 174px;
   min-height: 40px;
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 242, 214, 0.32);
-  background: rgba(34, 23, 12, 0.42);
+  background: rgba(34, 24, 12, 0.44);
   backdrop-filter: blur(14px) saturate(130%);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
-  color: rgba(250, 247, 240, 0.84);
+  border: 1px solid rgba(255, 242, 214, 0.32);
+  color: rgba(250, 247, 240, 0.85);
   font-family: var(--font-body);
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.summary-tab.is-active {
-  background: rgba(168, 92, 16, 0.56);
+.summary-tab.is-active,
+.summary-tab:hover {
+  background: rgba(168, 96, 20, 0.62);
   border-color: var(--gold-bright);
-  color: #FFF7E2;
-  font-weight: 600;
+  color: #FFF9EB;
 }
 
 .summary-card {
   position: absolute;
   left: 16px;
   right: 16px;
-  top: 29.5svh;
-  max-height: 60svh;
+  top: 31svh;
+  width: auto;
   padding: 18px 18px 18px;
-  background: rgba(28, 19, 10, 0.52);
-  border-color: rgba(255, 240, 210, 0.32);
-  opacity: 0;
-  align-items: start;
+  border-radius: 22px;
+  background: rgba(28, 19, 10, 0.54);
+  border: 1px solid rgba(255, 240, 210, 0.34);
+  text-align: left;
 }
 
-.summary-panel__title {
+.summary-heading {
   margin: 0 0 11px;
   font-family: var(--font-display);
   font-size: 1.62rem;
@@ -1035,84 +1113,77 @@ body {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
 .summary-list li {
   position: relative;
-  padding-left: 15px;
-  font-size: 0.84rem;
-  line-height: 1.38;
+  padding-left: 16px;
+  font-size: 0.835rem;
+  line-height: 1.4;
   color: var(--cream);
 }
 
 .summary-list li::before {
-  content: "•";
+  content: "";
   position: absolute;
   left: 0;
-  top: 0;
-  color: var(--gold-accent);
-  font-weight: 700;
+  top: 0.52em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-accent);
+  box-shadow: 0 0 8px rgba(236, 192, 84, 0.65);
 }
 
 .summary-list--actions {
-  gap: 12px;
+  gap: 14px;
 }
 
 .summary-list--actions li {
-  font-size: 0.88rem;
-  line-height: 1.44;
+  font-size: 0.86rem;
+  line-height: 1.46;
+}
+
+.summary-list strong {
+  color: #FFF4D2;
+  font-weight: 600;
 }
 
 /* ==========================================================================
    CENA 07 — SEM PERDER O CARINHO + FECHAMENTO
    ========================================================================== */
-.s7-pills-row {
+.s7-pills-wrap {
   position: absolute;
   left: 12px;
   right: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  pointer-events: none;
-}
-
-.s7-pills-row--top {
-  top: 57svh;
-}
-
-.s7-pills-row--main {
-  top: 64.5svh;
-}
-
-.care-pill {
-  padding: 7px 11px;
-  font-size: 0.76rem;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.s7-bottom {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px));
+  top: 59svh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 11px;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.s7-pills-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.glass-pill--care {
+  padding: 6px 11px;
+  font-size: 0.75rem;
 }
 
 .glass-card--s7 {
-  width: 100%;
-  text-align: center;
-  opacity: 0;
-  padding: 14px 18px;
+  padding: 13px 16px;
 }
 
 .card-copy--closing {
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   font-weight: 500;
 }
 
@@ -1122,8 +1193,6 @@ body {
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  opacity: 0;
-  will-change: transform, opacity;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -1141,115 +1210,12 @@ body {
     animation: none;
   }
 
-  #scroll-track {
-    display: none;
+  .summary-panel[hidden] {
+    display: block;
+    margin-top: 16px;
   }
 
-  #cinema-stage {
-    position: relative;
-    height: auto;
-    min-height: 100svh;
-    overflow: visible;
-    padding: 72px 16px 64px;
-  }
-
-  .layer-bg {
-    position: fixed;
-  }
-
-  .layer-fg-flowers,
-  .scene-hud,
-  .cinema-progress,
-  .s2-divider,
-  #scroll-track,
-  #s1-cue,
-  .scene-down-cue,
-  .tap-hint-inline,
   .summary-tabs {
     display: none;
-  }
-
-  .stage-frame {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-  }
-
-  .layer-titles,
-  .layer-dogs,
-  .layer-ui,
-  .scene-ui,
-  .s5-viewport,
-  .s5-dots,
-  .s7-bottom,
-  .curve-stage,
-  .summary-card {
-    position: static;
-    height: auto;
-    max-height: none;
-    opacity: 1 !important;
-    transform: none !important;
-    pointer-events: auto;
-  }
-
-  .hero-display,
-  .glass-card--bottom,
-  .glass-card--s7,
-  .beat-box > .beat-slide,
-  .pin-badge,
-  .hotspot,
-  .amber-alert,
-  .care-pill,
-  .glass-pill--cta,
-  .s5-rule-wrap,
-  .curve-node,
-  .glass-pill--curve {
-    position: static !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  #dog-s1 {
-    position: static;
-    width: 240px;
-    height: auto;
-    margin: 0 auto;
-    transform: none;
-  }
-
-  .s2-split,
-  #dog-s3,
-  #dog-s4 {
-    display: none;
-  }
-
-  .beat-box {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .scene-ui {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 12px;
-  }
-
-  .s5-track {
-    flex-direction: column;
-    padding-left: 0;
-  }
-
-  .test-card {
-    flex: none;
-    width: 100%;
-    min-height: 0;
-  }
-
-  .s7-pills-row {
-    position: static;
-    flex-wrap: wrap;
   }
 }
