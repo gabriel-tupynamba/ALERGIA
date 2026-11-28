@@ -16,9 +16,7 @@
     rel="stylesheet"
   >
   <link rel="stylesheet" href="styles.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollToPlugin.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -27,25 +25,19 @@
     <div class="cinema-progress__fill" id="player-progress-fill"></div>
   </div>
 
-  <!-- Pílula flutuante centralizada no topo (7 cenas) -->
-  <header class="scene-hud" aria-label="Progresso da história">
+  <!-- Pílula flutuante centralizada no topo com navegação clicável (‹ 01 / 07 ›) -->
+  <header class="scene-hud" aria-label="Progresso e navegação da história">
     <div class="hud-pill" id="hud-pill">
-      <span class="hud-dots hud-dots--left" aria-hidden="true">
-        <i class="hud-dot hud-dot--muted"></i>
-        <i class="hud-dot hud-dot--bright"></i>
-      </span>
+      <button type="button" class="hud-nav-btn" id="hud-prev" aria-label="Cena anterior" disabled>‹</button>
       <span class="hud-counter tabular" id="scene-counter" aria-live="polite">01 / 07</span>
-      <span class="hud-dots hud-dots--right" aria-hidden="true">
-        <i class="hud-dot hud-dot--muted"></i>
-        <i class="hud-dot hud-dot--dim"></i>
-      </span>
+      <button type="button" class="hud-nav-btn" id="hud-next" aria-label="Próxima cena">›</button>
     </div>
   </header>
 
-  <!-- PALCO FIXO ÚNICO (ZERO pin: true — todas as cenas se transformam no mesmo lugar) -->
+  <!-- PALCO FIXO TRAVADO (ZERO scroll nativo = ZERO barra de endereço pulando no celular) -->
   <main id="stage" aria-label="História interativa sobre alergia no abraço">
 
-    <!-- CAMADA 1: CENÁRIO CONTÍNUO (100lvh imune à barra de endereço mobile) -->
+    <!-- CAMADA 1: CENÁRIO CONTÍNUO -->
     <div id="bg-backdrop" class="layer-bg" aria-hidden="true">
       <img
         id="bg-sharp"
@@ -174,12 +166,12 @@
                 Por que o abraço da sua <strong>Pitbull</strong> e do <strong>Rottweiler</strong> faz seu rosto inchar — e o do Poodle não? Quase nunca é alergia à raça.
               </p>
             </div>
-            <div class="scroll-cue" id="s1-cue">
+            <button type="button" class="scroll-cue" id="s1-cue" data-action="next" aria-label="Avançar para a próxima cena">
               <svg class="scroll-cue__chevron" width="20" height="12" viewBox="0 0 22 14" fill="none" aria-hidden="true">
                 <path d="M2 2.5L11 11.5L20 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              <span>Role para explorar</span>
-            </div>
+              <span>Deslize para explorar</span>
+            </button>
           </div>
         </section>
 
@@ -222,7 +214,7 @@
               </p>
             </div>
 
-            <span class="scene-down-cue" aria-hidden="true">↓</span>
+            <button type="button" class="scene-down-cue" data-action="next" aria-label="Próxima cena">↓</button>
           </div>
         </section>
 
@@ -279,7 +271,7 @@
                 <strong>Saliva e pele:</strong> a alergia quase nunca é ao pelo em si — é à saliva e à pele do cão. Pitbull também tem tendência a dermatite leve ou fungos comuns de pele (como <em>Malassezia</em>), que soltam muito mais partículas.
               </p>
             </div>
-            <span class="scene-down-cue" aria-hidden="true">↓</span>
+            <button type="button" class="scene-down-cue" data-action="next" aria-label="Próxima cena">↓</button>
           </div>
         </section>
 
@@ -368,7 +360,7 @@
                 </p>
               </div>
             </div>
-            <span class="scene-down-cue" aria-hidden="true">↓</span>
+            <button type="button" class="scene-down-cue" data-action="next" aria-label="Próxima cena">↓</button>
           </div>
         </section>
 
@@ -444,7 +436,7 @@
               <button type="button" class="s5-arrow" id="s5-next" aria-label="Próximo teste">›</button>
             </div>
             <p class="s5-swipe-hint">Arraste pro lado →</p>
-            <span class="scene-down-cue" aria-hidden="true">↓</span>
+            <button type="button" class="scene-down-cue" data-action="next" aria-label="Próxima cena">↓</button>
           </div>
         </section>
 
@@ -504,7 +496,7 @@
           </div>
 
           <div class="bottom-dock bottom-dock--cue-only">
-            <span class="scene-down-cue" aria-hidden="true">↓</span>
+            <button type="button" class="scene-down-cue" data-action="next" aria-label="Próxima cena">↓</button>
           </div>
         </section>
 
@@ -540,8 +532,5 @@
       </div>
     </div>
   </main>
-
-  <!-- TRILHO DE SCROLL LEVE (SEM pin: true): controla a timeline única do palco -->
-  <div id="scroll-track" aria-hidden="true"></div>
 </body>
 </html>

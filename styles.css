@@ -19,22 +19,23 @@
   box-sizing: border-box;
 }
 
-html {
+/* VIEWPORT 100% TRAVADO — ZERO SCROLL NATIVO, ZERO BARRA SUBINDO/DESCENDO */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
   background-color: #241608;
   color: var(--cream);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: clip;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #241608;
-  color: var(--cream);
-  font-family: var(--font-body);
-  overflow-x: clip;
 }
 
 .tabular {
@@ -42,14 +43,14 @@ body {
 }
 
 /* ==========================================================================
-   BARRA DE PROGRESSO E HUD FIXO
+   BARRA DE PROGRESSO E HUD FIXO COM SETINHAS CLICÁVEIS
    ========================================================================== */
 .cinema-progress {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 2.5px;
   z-index: 90;
   background: rgba(255, 240, 200, 0.14);
   pointer-events: none;
@@ -66,7 +67,7 @@ body {
 
 .scene-hud {
   position: fixed;
-  top: max(16px, env(safe-area-inset-top));
+  top: max(14px, env(safe-area-inset-top));
   left: 0;
   right: 0;
   z-index: 80;
@@ -78,51 +79,55 @@ body {
 .hud-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 17px;
+  gap: 6px;
+  padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(68, 52, 28, 0.30);
+  background: rgba(54, 40, 20, 0.38);
   backdrop-filter: blur(16px) saturate(135%);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
-  border: 1px solid rgba(255, 250, 238, 0.48);
-  box-shadow: 0 8px 24px rgba(18, 10, 2, 0.22), var(--glass-highlight);
+  border: 1px solid rgba(255, 250, 238, 0.45);
+  box-shadow: 0 8px 24px rgba(18, 10, 2, 0.24), var(--glass-highlight);
+  pointer-events: auto;
+}
+
+.hud-nav-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream);
+  font-size: 1.2rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.hud-nav-btn:hover:not(:disabled),
+.hud-nav-btn:active:not(:disabled) {
+  background: rgba(255, 240, 200, 0.18);
+}
+
+.hud-nav-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
 }
 
 .hud-counter {
-  font-size: 0.9rem;
+  min-width: 56px;
+  text-align: center;
+  font-size: 0.88rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: var(--cream);
-}
-
-.hud-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.hud-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  display: block;
-}
-
-.hud-dot--bright {
-  background: #FFFFFF;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
-}
-
-.hud-dot--muted {
-  background: rgba(255, 255, 255, 0.46);
-}
-
-.hud-dot--dim {
-  background: rgba(255, 255, 255, 0.26);
+  user-select: none;
 }
 
 /* ==========================================================================
-   PALCO FIXO ÚNICO (#stage) + TRILHO CURTO (#scroll-track) — ZERO pin: true
+   PALCO FIXO ÚNICO (#stage)
    ========================================================================== */
 #stage {
   position: fixed;
@@ -131,22 +136,6 @@ body {
   height: 100%;
   overflow: hidden;
   z-index: 10;
-  pointer-events: none;
-}
-
-#scroll-track {
-  position: relative;
-  width: 100%;
-  height: 560vh;
-  height: 560lvh;
-  z-index: 1;
-  pointer-events: none;
-}
-
-@media (min-width: 901px) {
-  #scroll-track {
-    height: 650vh;
-  }
 }
 
 .stage-frame {
@@ -166,15 +155,13 @@ body {
 }
 
 /* ==========================================================================
-   CAMADA 1: CENÁRIO FIXO CONTÍNUO (100lvh IMUNE À BARRA DE ENDEREÇO)
+   CAMADA 1: CENÁRIO FIXO CONTÍNUO
    ========================================================================== */
 .layer-bg {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 100lvh;
-  min-height: 100vh;
+  height: 100%;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
@@ -274,7 +261,7 @@ body {
   position: absolute;
   left: 2%;
   right: 2%;
-  top: 20svh;
+  top: 20%;
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
@@ -292,22 +279,22 @@ body {
 }
 
 #title-01 {
-  top: 20.5svh;
+  top: 20.5%;
   font-size: 22.2cqi;
 }
 
 #title-02 {
-  top: 17svh;
+  top: 17%;
   font-size: 25cqi;
 }
 
 #title-03 {
-  top: 17.5svh;
+  top: 17.5%;
   font-size: 23.4cqi;
 }
 
 .hero-display--left {
-  top: 19.5svh;
+  top: 19.5%;
   left: 5%;
   right: auto;
   width: 61%;
@@ -317,19 +304,19 @@ body {
 }
 
 .hero-display--s5 {
-  top: 14.5svh;
+  top: 14.5%;
   font-size: 15.2cqi;
   line-height: 0.9;
 }
 
 .hero-display--s6 {
-  top: 11.5svh;
+  top: 11.5%;
   font-size: 20.5cqi;
   line-height: 0.9;
 }
 
 .hero-display--s7 {
-  top: 20.5svh;
+  top: 20.5%;
   font-size: 19cqi;
 }
 
@@ -403,8 +390,8 @@ body {
 .s2-divider {
   position: absolute;
   left: 50%;
-  top: 35svh;
-  bottom: 10svh;
+  top: 35%;
+  bottom: 10%;
   width: 2px;
   transform-origin: center top;
   background: linear-gradient(
@@ -516,7 +503,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   pointer-events: none;
 }
 
@@ -525,7 +512,11 @@ body {
 }
 
 .scroll-cue {
-  display: flex;
+  background: none;
+  border: none;
+  padding: 6px 14px;
+  font-family: var(--font-body);
+  display: inline-flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
@@ -533,6 +524,7 @@ body {
   font-size: 0.86rem;
   font-weight: 500;
   text-shadow: 0 2px 12px rgba(14, 7, 1, 0.85);
+  cursor: pointer;
 }
 
 .scroll-cue__chevron {
@@ -545,12 +537,25 @@ body {
 }
 
 .scene-down-cue {
-  display: block;
-  text-align: center;
-  font-size: 1rem;
+  background: none;
+  border: none;
+  min-width: 44px;
+  min-height: 30px;
+  padding: 2px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
   line-height: 1;
-  color: rgba(250, 247, 240, 0.86);
-  text-shadow: 0 2px 10px rgba(14, 7, 1, 0.72);
+  color: rgba(250, 247, 240, 0.9);
+  text-shadow: 0 2px 10px rgba(14, 7, 1, 0.78);
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.scene-down-cue:hover,
+.scene-down-cue:active {
+  transform: translateY(2px);
 }
 
 .glass-card {
@@ -646,12 +651,12 @@ body {
 
 .pin-badge--left {
   left: 12px;
-  top: 56svh;
+  top: 56%;
 }
 
 .pin-badge--right {
   right: 12px;
-  top: 62svh;
+  top: 62%;
 }
 
 .glass-pill--sm {
@@ -729,7 +734,7 @@ body {
 
 .hotspot--perfume {
   left: 10px;
-  top: 53.5svh;
+  top: 53.5%;
   width: 168px;
   height: 74px;
 }
@@ -754,7 +759,7 @@ body {
 
 .hotspot--saliva {
   right: 12px;
-  top: 50svh;
+  top: 50%;
   width: 168px;
   height: 44px;
 }
@@ -779,7 +784,7 @@ body {
 
 .hotspot--polen {
   right: 12px;
-  top: 59svh;
+  top: 59%;
   width: 162px;
   height: 74px;
 }
@@ -854,6 +859,9 @@ body {
   text-shadow: 0 2px 10px rgba(14, 7, 1, 0.85);
 }
 
+.hud-nav-btn:focus-visible,
+.scroll-cue:focus-visible,
+.scene-down-cue:focus-visible,
 .hotspot:focus-visible,
 .pin-badge:focus-visible,
 .s2-pill:focus-visible,
@@ -872,8 +880,8 @@ body {
   position: absolute;
   left: 16px;
   right: 16px;
-  top: 40svh;
-  height: 22.5svh;
+  top: 40%;
+  height: 22.5%;
   pointer-events: none;
 }
 
@@ -939,7 +947,7 @@ body {
   position: absolute;
   left: 12px;
   right: 12px;
-  top: 31.5svh;
+  top: 31%;
   display: flex;
   justify-content: center;
 }
@@ -956,7 +964,7 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  top: 39.5svh;
+  top: 39%;
   display: flex;
   align-items: stretch;
   gap: 14px;
@@ -968,14 +976,13 @@ body {
   scrollbar-width: none;
   padding-inline: calc((100% - min(82cqi, 330px)) / 2);
   padding-block: 6px;
-  touch-action: pan-x pan-y;
+  touch-action: pan-x;
 }
 
 .s5-scroller::-webkit-scrollbar {
   display: none;
 }
 
-/* Garante centralização perfeita no último card em qualquer browser touch */
 .s5-scroller::after {
   content: "";
   flex: 0 0 calc((100% - min(82cqi, 330px)) / 2 - 14px);
@@ -983,7 +990,7 @@ body {
 
 .test-card {
   flex: 0 0 min(82cqi, 330px);
-  min-height: 230px;
+  min-height: 220px;
   padding: 20px 22px 22px;
   border-radius: 22px;
   scroll-snap-align: center;
@@ -1032,11 +1039,11 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: max(14px, env(safe-area-inset-bottom));
+  bottom: max(12px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   pointer-events: none;
 }
 
@@ -1115,7 +1122,7 @@ body {
   position: absolute;
   left: 16px;
   right: 16px;
-  top: 22.5svh;
+  top: 22.5%;
   display: flex;
   justify-content: center;
   gap: 8px;
@@ -1150,10 +1157,11 @@ body {
   position: absolute;
   left: 16px;
   right: 16px;
-  top: 30svh;
-  max-height: 58svh;
+  top: 30%;
+  max-height: 58%;
   overflow-y: auto;
   overscroll-behavior-y: contain;
+  touch-action: pan-y;
   width: auto;
   padding: 18px 18px 18px;
   border-radius: 22px;
@@ -1221,7 +1229,7 @@ body {
   position: absolute;
   left: 12px;
   right: 12px;
-  top: 59svh;
+  top: 59%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1265,91 +1273,10 @@ body {
   border-color: var(--gold-bright);
 }
 
-/* ==========================================================================
-   MODO ACESSÍVEL (prefers-reduced-motion: reduce)
-   ========================================================================== */
+/* Mantém o palco bonito e funcional mesmo se o OS tiver redução de animações ligada */
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue__chevron,
   .dust {
     animation: none;
-  }
-
-  #scroll-track {
-    display: none;
-  }
-
-  #stage {
-    position: relative;
-    inset: auto;
-    height: auto;
-    overflow: visible;
-    padding: 72px 0 40px;
-    pointer-events: auto;
-  }
-
-  .layer-bg {
-    position: fixed;
-  }
-
-  .layer-dogs,
-  .layer-fg-flowers {
-    display: none;
-  }
-
-  .layer-ui {
-    position: relative;
-    inset: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    padding: 0 16px;
-    pointer-events: auto;
-  }
-
-  .scene-ui {
-    position: relative;
-    inset: auto;
-    opacity: 1 !important;
-    visibility: visible !important;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    pointer-events: auto;
-  }
-
-  .scene-ui button,
-  .scene-ui a,
-  .scene-ui .glass-card,
-  .scene-ui .s5-scroller,
-  .scene-ui .s5-controls {
-    pointer-events: auto;
-  }
-
-  .bottom-dock,
-  .s5-rule-wrap,
-  .s5-scroller,
-  .s5-footer,
-  .summary-tabs,
-  .summary-card,
-  .s7-pills-wrap,
-  .curve-stage {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
-    bottom: auto;
-  }
-
-  .layer-titles {
-    display: none;
-  }
-
-  .summary-panel[hidden] {
-    display: block;
-    margin-top: 16px;
-  }
-
-  .summary-tabs {
-    display: none;
   }
 }
